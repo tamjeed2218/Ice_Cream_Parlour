@@ -1,0 +1,227 @@
+﻿@model IceCreamParlour.Models.User
+@{
+    ViewData["Title"] = "Login";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --paper: #fbf7f2;
+        --cream: #f4ece3;
+        --ink: #2f1c18;
+        --muted: #7a5c5a;
+        --accent: #c97c5d;
+    }
+
+    body {
+        min-height: 100vh;
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: repeating-linear-gradient( 0deg, var(--paper), var(--paper) 28px, #f9f4ee 29px );
+        color: var(--ink);
+    }
+
+    /* PAGE GRID */
+    .login-page {
+        display: grid;
+        grid-template-columns: 1.1fr .9fr;
+        min-height: 100vh;
+    }
+
+    /* LEFT — STORY */
+    .login-story {
+        padding: 90px 80px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+        .login-story h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            line-height: 1.2;
+            margin-bottom: 25px;
+        }
+
+            .login-story h1 span {
+                color: var(--accent);
+            }
+
+        .login-story p {
+            max-width: 520px;
+            font-size: 1.05rem;
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+    .login-sign {
+        margin-top: 40px;
+        font-family: 'Playfair Display', serif;
+        font-size: 1.2rem;
+        opacity: .85;
+    }
+
+    /* RIGHT — FORM */
+    .login-form-area {
+        background: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 60px;
+        box-shadow: -40px 0 90px rgba(0,0,0,.15);
+    }
+
+    .login-form {
+        width: 100%;
+        max-width: 360px;
+    }
+
+        .login-form h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 6px;
+        }
+
+        .login-form small {
+            color: var(--muted);
+            display: block;
+            margin-bottom: 30px;
+        }
+
+    .form-label {
+        font-size: .8rem;
+        font-weight: 600;
+        letter-spacing: .4px;
+        color: var(--muted);
+    }
+
+    .form-control {
+        border: none;
+        border-bottom: 2px solid #e5d8cd;
+        border-radius: 0;
+        padding: 12px 4px;
+        font-size: .95rem;
+        background: transparent;
+    }
+
+        .form-control:focus {
+            box-shadow: none;
+            border-color: var(--accent);
+        }
+
+    .btn-login {
+        margin-top: 30px;
+        width: 100%;
+        padding: 14px;
+        border: none;
+        background: var(--ink);
+        color: #fff;
+        font-weight: 600;
+        letter-spacing: .8px;
+        transition: .3s;
+    }
+
+        .btn-login:hover {
+            background: var(--accent);
+        }
+
+    .login-footer {
+        margin-top: 30px;
+        font-size: .85rem;
+        color: var(--muted);
+    }
+
+        .login-footer a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+    /* RESPONSIVE */
+    @@media (max-width: 992px) {
+        .login-page
+
+    {
+        grid-template-columns: 1fr;
+    }
+
+    .login-story {
+        padding: 70px 40px;
+    }
+
+    .login-form-area {
+        box-shadow: none;
+    }
+
+    }
+</style>
+
+<div class="login-page">
+
+    <!-- LEFT -->
+    <div class="login-story">
+        <h1>
+            Ice-Cream <br />
+            <span>Recipe Book</span>
+        </h1>
+
+        <p>
+            This is not just a collection of recipes.
+            It is a carefully curated book of flavors,
+            techniques, and stories — crafted for those
+            who believe ice-cream is an art.
+        </p>
+
+        <div class="login-sign">
+            — Crafted with cream & passion 🍨
+        </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="login-form-area">
+        <div class="login-form">
+
+            <h3>Member Login</h3>
+            <small>Turn the page to continue</small>
+
+            <form asp-action="Login" method="post">
+
+                <div class="mb-4">
+                    <label asp-for="Email" class="form-label">EMAIL</label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Password" class="form-label">PASSWORD</label>
+                    <input asp-for="Password" type="password" class="form-control" />
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+
+                <button type="submit" class="btn-login">
+                    ENTER LOGIN
+                </button>
+
+            </form>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger mt-3 text-center">
+                    @ViewBag.Error
+                </div>
+            }
+
+            <div class="login-footer">
+                New reader?
+                <a asp-controller="Account" asp-action="Register">Create an account</a>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

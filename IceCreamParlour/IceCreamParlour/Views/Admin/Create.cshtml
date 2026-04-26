@@ -1,0 +1,308 @@
+﻿@model IceCreamParlour.Models.Recipe
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Recipe | MR. A'S VIP</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-choco: #2c1e14;
+            --accent-gold: #c5a059;
+            --sidebar-hover: #3d2b1f;
+            --bg-body: #f8f6f2;
+            --white: #ffffff;
+            --soft-cream: #faf9f7;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--primary-choco);
+            margin: 0;
+            display: flex;
+        }
+
+        /* --- VIP SIDEBAR (DASHBOARD CONSISTENT) --- */
+        .sidebar {
+            width: 280px;
+            min-width: 280px; /* FIX: Size ko lock karne ke liye */
+            flex-shrink: 0; /* FIX: Sidebar ko pichakne se rokne ke liye */
+            height: 100vh;
+            background: var(--primary-choco);
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 1000;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            border-right: 2px solid var(--accent-gold);
+        }
+        .sidebar-header h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--accent-gold);
+            text-align: center;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+            padding-bottom: 20px;
+        }
+
+
+        .sidebar nav {
+            flex-grow: 1;
+        }
+
+        .nav-link {
+            color: #d7ccc8;
+            padding: 12px 15px;
+            border-radius: 10px;
+            text-decoration: none !important;
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            transition: 0.3s all ease;
+            font-weight: 400;
+        }
+
+            .nav-link i {
+                width: 25px;
+                margin-right: 12px;
+                color: var(--accent-gold);
+            }
+
+            .nav-link:hover, .nav-link.active {
+                background: var(--sidebar-hover);
+                color: var(--white);
+                transform: translateX(5px);
+            }
+
+        .btn-view-site {
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold) !important;
+            margin-top: auto;
+            justify-content: center;
+        }
+
+            .btn-view-site:hover {
+                background: var(--accent-gold);
+                color: white !important;
+            }
+
+        /* --- MAIN CONTENT --- */
+        .main-content {
+            margin-left: 280px;
+            padding: 50px;
+            width: calc(100% - 280px);
+            flex-grow: 1; /* FIX: Bachi hui jagah sahi se cover kare */
+        }
+
+        .header-section {
+            margin-bottom: 40px;
+        }
+
+        .create-card {
+            background: var(--white);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.04);
+            border: none;
+        }
+
+        .section-divider {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--primary-choco);
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--soft-cream);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-label-vip {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #bfa38a;
+            letter-spacing: 1.2px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .form-control-vip {
+            border-radius: 12px;
+            border: 1px solid #eee;
+            padding: 14px 18px;
+            background: var(--soft-cream);
+            width: 100%;
+            transition: 0.3s ease;
+            color: var(--primary-choco);
+        }
+
+            .form-control-vip:focus {
+                outline: none;
+                border-color: var(--accent-gold);
+                background: var(--white);
+                box-shadow: 0 5px 15px rgba(197, 160, 89, 0.1);
+            }
+
+        .btn-publish {
+            background: var(--primary-choco);
+            color: var(--accent-gold);
+            border: 2px solid var(--accent-gold);
+            padding: 16px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            width: 100%;
+            transition: 0.4s;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+            .btn-publish:hover {
+                background: var(--accent-gold);
+                color: var(--white);
+                transform: translateY(-3px);
+                box-shadow: 0 10px 20px rgba(197, 160, 89, 0.2);
+            }
+
+        .form-check-input:checked {
+            background-color: var(--accent-gold);
+            border-color: var(--accent-gold);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h4>🍦 MR. A'S VIP</h4>
+        </div>
+        <nav>
+            <a href="@Url.Action("Dashboard", "Admin")" class="nav-link">
+                <i class="fas fa-layer-group"></i> Dashboard
+            </a>
+
+            <a href="@Url.Action("ManageContacts", "Admin")" class="nav-link">
+                <i class="fas fa-envelope-open-text"></i> Manage Messages
+            </a>
+
+            <a href="@Url.Action("ManageOrders", "Admin")" class="nav-link">
+                <i class="fas fa-shopping-cart"></i> Manage Orders
+            </a>
+
+            <a href="@Url.Action("ManageBooks", "Admin")" class="nav-link">
+                <i class="fas fa-book-open"></i> Recipe Books
+            </a>
+
+            <a href="@Url.Action("Create", "Admin")" class="nav-link active">
+                <i class="fas fa-plus-circle"></i> Add New Recipe
+            </a>
+
+            <a href="@Url.Action("ManageUsers", "Admin")" class="nav-link">
+                <i class="fas fa-users-cog"></i> Manage Users
+            </a>
+            <a href="@Url.Action("ManageFeedbacks", "Admin")" class="nav-link">
+                <i class="fas fa-comment-dots"></i> Manage Feedback
+            </a>
+        </nav>
+
+        <a href="/" class="nav-link btn-view-site">
+            <i class="fas fa-external-link-alt"></i> View Live Site
+        </a>
+    </div>
+
+    <div class="main-content">
+        <div class="header-section">
+            <span class="badge bg-dark px-3 py-2 mb-3" style="border-radius: 8px; letter-spacing: 1px;">ADMIN PORTAL</span>
+            <h1 style="font-family: 'Playfair Display'; font-weight: 800; font-size: 2.8rem;">Create New Recipe</h1>
+            <p class="text-muted italic">Draft your next culinary masterpiece for the VIP members.</p>
+        </div>
+
+        <div class="create-card">
+            <form asp-controller="Admin" asp-action="Create" method="post" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+
+                <div class="section-divider">
+                    <i class="fas fa-fingerprint" style="color: var(--accent-gold);"></i> Flavour Identity
+                </div>
+                <div class="row g-4 mb-5">
+                    <div class="col-md-6">
+                        <label class="form-label-vip">Flavour Name</label>
+                        <input type="text" name="Title" class="form-control form-control-vip" placeholder="e.g. Belgian Dark Chocolate" required />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label-vip">Recipe Hero Image</label>
+                        <input type="file" name="ImageFile" class="form-control form-control-vip" required />
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="form-label-vip">Short Description (The Hook)</label>
+                        <textarea name="Description" class="form-control form-control-vip" rows="2" placeholder="Write a tempting tagline..."></textarea>
+                    </div>
+                </div>
+
+                <div class="section-divider">
+                    <i class="fas fa-blender" style="color: var(--accent-gold);"></i> Recipe Details
+                </div>
+                <div class="row g-4 mb-5">
+                    <div class="col-md-6">
+                        <label class="form-label-vip">Ingredients (Comma Separated)</label>
+                        <textarea name="Ingredients" class="form-control form-control-vip" rows="5" placeholder="Milk, Heavy Cream, Cocoa Powder..."></textarea>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label-vip">Cooking Instructions</label>
+                        <textarea name="Instructions" class="form-control form-control-vip" rows="5" placeholder="Step 1: Whisk the ingredients..."></textarea>
+                    </div>
+                </div>
+
+                <div class="section-divider">
+                    <i class="fas fa-cog" style="color: var(--accent-gold);"></i> Visibility & Access
+                </div>
+                <div class="row g-4 align-items-center">
+                    <div class="col-md-5">
+                        <label class="form-label-vip">Access Level</label>
+                        <select name="IsFree" class="form-select form-control-vip shadow-none">
+                            <option value="true">Standard (Free for all)</option>
+                            <option value="false">Premium (VIP Members only)</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label-vip">Status</label>
+                        <div class="form-check form-switch mt-2">
+                            <input class="form-check-input" type="checkbox" name="IsApproved" value="true" id="publishNow" checked style="width: 40px; height: 20px; cursor: pointer;">
+                            <label class="ms-2 text-muted fw-500" for="publishNow" style="cursor: pointer;">Publish Immediately</label>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <button type="submit" class="btn btn-publish shadow">
+                            <i class="fas fa-magic"></i> Launch Flavor
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,239 @@
+﻿@{
+    ViewData["Title"] = "Contact Us - Mr. A's VIP";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+    :root {
+        --deep-cocoa: #2d1b15;
+        --rich-cocoa: #3e2723;
+        --accent-gold: #deb887;
+        --warm-cream: #fdfaf5;
+        --soft-tan: #ede7dd;
+        --white: #ffffff;
+    }
+
+    body {
+        background-color: var(--warm-cream);
+        font-family: 'Poppins', sans-serif;
+        color: var(--rich-cocoa);
+        background-image: url('https://www.transparenttextures.com/patterns/felt.png');
+    }
+
+    /* --- PAGE HEADER --- */
+    .contact-header {
+        background: linear-gradient(135deg, var(--deep-cocoa) 0%, var(--rich-cocoa) 100%);
+        padding: 100px 0 60px;
+        color: var(--warm-cream);
+        text-align: center;
+        clip-path: ellipse(150% 100% at 50% 0%);
+    }
+
+        .contact-header h1 {
+            font-family: 'Special Elite';
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+        }
+
+        .contact-header span {
+            color: var(--accent-gold);
+            font-family: 'Dancing Script';
+            font-size: 1.8rem;
+        }
+
+    /* --- CONTACT CARDS --- */
+    .contact-container {
+        margin-top: -50px;
+        margin-bottom: 80px;
+    }
+
+    .contact-info-card {
+        background: var(--white);
+        border-radius: 25px;
+        padding: 40px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.06);
+        height: 100%;
+        border-bottom: 5px solid var(--accent-gold);
+    }
+
+    .info-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+
+    .info-icon {
+        width: 60px;
+        height: 60px;
+        background: var(--warm-cream);
+        color: var(--accent-gold);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        margin-right: 20px;
+        transition: 0.3s;
+    }
+
+    .info-item:hover .info-icon {
+        background: var(--accent-gold);
+        color: var(--deep-cocoa);
+    }
+
+    /* --- FORM STYLING --- */
+    .contact-form-card {
+        background: var(--white);
+        border-radius: 25px;
+        padding: 45px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    }
+
+        .contact-form-card h3 {
+            font-family: 'Special Elite';
+            margin-bottom: 25px;
+            color: var(--deep-cocoa);
+        }
+
+    .form-control-vip {
+        display: block;
+        width: 100%;
+        background-color: var(--warm-cream);
+        border: 2px solid transparent;
+        border-radius: 12px;
+        padding: 15px;
+        margin-bottom: 20px;
+        transition: 0.3s;
+        color: var(--rich-cocoa);
+    }
+
+        .form-control-vip:focus {
+            border-color: var(--accent-gold);
+            background-color: white;
+            box-shadow: none;
+            outline: none;
+        }
+
+    .btn-submit {
+        background: var(--deep-cocoa);
+        color: var(--accent-gold) !important;
+        font-family: 'Special Elite';
+        border: 2px solid var(--accent-gold);
+        padding: 15px 40px;
+        border-radius: 50px;
+        letter-spacing: 2px;
+        transition: 0.4s;
+        width: 100%;
+        margin-top: 10px;
+    }
+
+        .btn-submit:hover {
+            background: var(--accent-gold);
+            color: var(--deep-cocoa) !important;
+            transform: translateY(-3px);
+        }
+
+    .alert-vip {
+        background-color: #d4edda;
+        color: #155724;
+        border-radius: 12px;
+        padding: 15px;
+        margin-bottom: 20px;
+        border: 1px solid #c3e6cb;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    /* --- MAP --- */
+    .map-container {
+        border-radius: 25px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        border: 8px solid white;
+    }
+</style>
+
+<div class="contact-header">
+    <div class="container">
+        <h1>GET IN TOUCH_</h1>
+        <span>Have a flavor request or a question?</span>
+    </div>
+</div>
+
+<div class="container contact-container">
+    <div class="row g-5">
+        <div class="col-lg-5">
+            <div class="contact-info-card">
+                <h3 style="font-family:'Special Elite'" class="mb-4">Contact Details</h3>
+
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div>
+                        <label class="d-block text-muted small fw-bold text-uppercase">Our Parlour</label>
+                        <span>123 Artisanal Way, Sweet Valley, NY 10012</span>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                    <div>
+                        <label class="d-block text-muted small fw-bold text-uppercase">Email Us</label>
+                        <span>hello@@mra-parlour.com</span>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+                    <div>
+                        <label class="d-block text-muted small fw-bold text-uppercase">Call Now</label>
+                        <span>+1 (555) 000-ICE-CREAM</span>
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <h5 class="mb-3" style="font-family:'Dancing Script'; font-size: 1.5rem; color: var(--accent-gold);">Follow the sweetness</h5>
+                <div class="social-links">
+                    <a href="#" style="color: var(--rich-cocoa); margin-right: 15px;"><i class="fab fa-instagram"></i></a>
+                    <a href="#" style="color: var(--rich-cocoa); margin-right: 15px;"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" style="color: var(--rich-cocoa); margin-right: 15px;"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+
+       
+        </div>
+
+        <div class="col-lg-7">
+            <div class="contact-form-card">
+                <h3>SEND A MESSAGE_</h3>
+
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-vip">
+                        <i class="fas fa-check-circle me-2"></i> @TempData["Success"]
+                    </div>
+                }
+
+                <form asp-controller="Home" asp-action="Contact" method="post">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <input name="Name" type="text" class="form-control-vip" placeholder="Your Name" required>
+                        </div>
+                        <div class="col-md-6">
+                            <input name="Email" type="email" class="form-control-vip" placeholder="Your Email" required>
+                        </div>
+                    </div>
+
+                    <input name="Subject" type="text" class="form-control-vip" placeholder="Subject (e.g. VIP Access, Flavor Request)">
+
+                    <textarea name="Message" class="form-control-vip" rows="6" placeholder="Tell us what's on your mind..." required></textarea>
+
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-paper-plane me-2"></i> SEND MESSAGE
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

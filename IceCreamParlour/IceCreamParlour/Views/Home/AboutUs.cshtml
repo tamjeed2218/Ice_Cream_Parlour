@@ -1,0 +1,341 @@
+﻿@{
+    ViewData["Title"] = "About Us - Ice Cream Recipe Book";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@300;400;600&family=Special+Elite&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+    :root {
+        --deep-cocoa: #2d1b15;
+        --rich-cocoa: #3e2723;
+        --accent-gold: #deb887;
+        --warm-cream: #fdfaf5;
+        --soft-tan: #ede7dd;
+        --text-muted: #6d4c41;
+        --glass: rgba(255, 255, 255, 0.03);
+    }
+
+    body {
+        background-color: var(--warm-cream);
+        font-family: 'Poppins', sans-serif;
+        color: var(--rich-cocoa);
+        margin: 0;
+        overflow-x: hidden;
+    }
+
+        /* Texture Overlay for the whole page */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://www.transparenttextures.com/patterns/felt.png');
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+    /* --- PREMIUM HERO SECTION --- */
+    .about-hero {
+        padding: 100px 10%;
+        background: linear-gradient(135deg, var(--deep-cocoa) 0%, var(--rich-cocoa) 100%);
+        color: var(--warm-cream);
+        display: flex;
+        align-items: center;
+        min-height: 90vh;
+        position: relative;
+        clip-path: ellipse(150% 100% at 50% 0%); /* Curved bottom */
+    }
+
+    .hero-content {
+        flex: 1;
+        z-index: 10;
+    }
+
+        .hero-content h4 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--accent-gold);
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .hero-content h1 {
+            font-family: 'Special Elite', cursive;
+            font-size: 5rem;
+            line-height: 1;
+            margin-bottom: 30px;
+            text-shadow: 3px 3px 0px rgba(0,0,0,0.2);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            font-weight: 300;
+            max-width: 550px;
+            color: var(--soft-tan);
+            border-left: 3px solid var(--accent-gold);
+            padding-left: 20px;
+            margin-bottom: 40px;
+        }
+
+    .hero-visual {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        position: relative;
+    }
+
+    /* The Vibe: Luxury Circle Frame */
+    .luxury-frame {
+        width: 450px;
+        height: 450px;
+        border: 15px solid var(--accent-gold);
+        border-radius: 50%;
+        position: relative;
+        box-shadow: 0 30px 60px rgba(0,0,0,0.5), inset 0 0 50px rgba(0,0,0,0.3);
+        padding: 10px;
+        background: var(--rich-cocoa);
+    }
+
+        .luxury-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            filter: sepia(20%) contrast(110%);
+            transition: 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        .luxury-frame:hover img {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+    /* Decorative elements */
+    .floating-badge {
+        position: absolute;
+        bottom: 20px;
+        right: -20px;
+        background: var(--accent-gold);
+        color: var(--deep-cocoa);
+        padding: 20px;
+        border-radius: 50%;
+        font-family: 'Special Elite';
+        font-size: 0.9rem;
+        text-align: center;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        animation: float 4s infinite ease-in-out;
+    }
+
+    @@keyframes float {
+        0%, 100%
+
+    {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+
+    }
+
+    /* --- STORY SECTION --- */
+    .story-section {
+        padding: 120px 10%;
+        position: relative;
+    }
+
+    .story-card {
+        background: var(--light);
+        padding: 60px;
+        border-radius: 20px;
+        box-shadow: 0 40px 100px rgba(0,0,0,0.05);
+        border: 1px solid var(--soft-tan);
+        display: flex;
+        align-items: center;
+        gap: 60px;
+    }
+
+    .story-img-container {
+        flex: 1;
+        position: relative;
+    }
+
+        .story-img-container img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 20px 20px 0 var(--accent-gold);
+        }
+
+    .story-text {
+        flex: 1.2;
+    }
+
+        .story-text h2 {
+            font-family: 'Special Elite';
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+    /* --- GALLERY (POLAROID VIBE) --- */
+    .gallery-section {
+        padding: 80px 10%;
+        background: var(--soft-tan);
+    }
+
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 40px;
+    }
+
+    .polaroid {
+        background: white;
+        padding: 15px 15px 60px 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        transform: rotate(-2deg);
+        transition: 0.3s;
+    }
+
+        .polaroid:nth-child(even) {
+            transform: rotate(2deg);
+        }
+
+        .polaroid:hover {
+            transform: translateY(-10px) rotate(0);
+            z-index: 10;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border: 1px solid #eee;
+        }
+
+    /* --- BUTTONS --- */
+    .btn-custom {
+        background: var(--accent-gold);
+        color: var(--deep-cocoa) !important;
+        padding: 18px 40px;
+        border-radius: 0; /* Boxy premium look */
+        font-family: 'Special Elite';
+        text-decoration: none;
+        display: inline-block;
+        transition: 0.3s;
+        border: 2px solid var(--accent-gold);
+    }
+
+        .btn-custom:hover {
+            background: transparent;
+            color: var(--accent-gold) !important;
+        }
+
+    /* RESPONSIVE */
+    @@media (max-width: 992px) {
+        .about-hero {
+            flex-direction: column;
+            text-align: center;
+            padding-top: 150px;
+        }
+
+        .luxury-frame {
+            width: 300px;
+            height: 300px;
+            margin-top: 50px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+        }
+
+        .story-card {
+            flex-direction: column;
+            padding: 30px;
+        }
+    }
+</style>
+
+<section class="about-hero">
+    <div class="hero-content">
+        <h4>The Art of Dessert</h4>
+        <h1>Since 2018<span>_</span></h1>
+        <p>
+            Experience the fusion of traditional craftsmanship and modern flavors.
+            We don't just make ice cream; we curate edible memories under the guidance of Mr. "A".
+        </p>
+        <a href="@Url.Action("index", "Book")" class="btn-custom">EXPLORE THE RECIPIE BOOKS</a>
+    </div>
+
+    <div class="hero-visual">
+        <div class="luxury-frame">
+            <img src="~/images/All pic Icecream/Banana 4.jpg" alt="Signature Banana">
+            <div class="floating-badge">Crafted with<br>Passion</div>
+        </div>
+    </div>
+</section>
+
+<section class="story-section">
+    <div class="story-card">
+        <div class="story-img-container">
+            <img src="~/images/All pic Icecream/vanilla and strawberry 4.jpg" alt="Our Legacy">
+        </div>
+        <div class="story-text">
+            <h2>The Founder's Vision</h2>
+            <p>In 2018, Mr. "A" envisioned a world where premium quality ice cream wasn't just a luxury, but an accessible masterpiece for every palate.</p>
+            <p>Every recipe in our book is a result of hundreds of trials, ensuring that when you scoop, you experience perfection.</p>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/Signature_of_Matthieu_Ricard.svg" alt="Signature" style="width:150px; margin-top:20px; opacity:0.6; filter:invert(1)">
+        </div>
+    </div>
+</section>
+
+<section class="gallery-section">
+    <h2 style="font-family:'Special Elite'; text-align:center; margin-bottom:60px; font-size:3rem;">Featured Collection</h2>
+    <div class="gallery-grid">
+        <div class="polaroid">
+            <img src="~/images/All pic Icecream/choclate1.jpg" alt="Cocoa">
+            <p style="font-family:'Special Elite'; margin-top:15px; text-align:center;">I. Dark Cocoa Soul</p>
+        </div>
+        <div class="polaroid">
+            <img src="~/images/All pic Icecream/strawbery 2.jpg" alt="Berry">
+            <p style="font-family:'Special Elite'; margin-top:15px; text-align:center;">II. Summer Blush</p>
+        </div>
+        <div class="polaroid">
+            <img src="/images/All pic Icecream/mango 1.jpg" alt="Mango">
+            <p style="font-family:'Special Elite'; margin-top:15px; text-align:center;">III. Tropical Gold</p>
+        </div>
+    </div>
+</section>
+
+<section style="background: var(--rich-cocoa); padding: 100px 10%; color: white;">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-4">
+                <div style="background:var(--glass); padding:40px; border:1px solid rgba(255,255,255,0.1)">
+                    <h3 style="font-family:'Special Elite'; font-size:3.5rem; color:var(--accent-gold)">50+</h3>
+                    <p style="letter-spacing:2px; font-size:0.8rem;">SECRET RECIPES</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div style="background:var(--glass); padding:40px; border:1px solid rgba(255,255,255,0.1)">
+                    <h3 style="font-family:'Special Elite'; font-size:3.5rem; color:var(--accent-gold)">10K</h3>
+                    <p style="letter-spacing:2px; font-size:0.8rem;">CONNOISSEURS</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div style="background:var(--glass); padding:40px; border:1px solid rgba(255,255,255,0.1)">
+                    <h3 style="font-family:'Special Elite'; font-size:3.5rem; color:var(--accent-gold)">05</h3>
+                    <p style="letter-spacing:2px; font-size:0.8rem;">BOUTIQUE OUTLETS</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section style="padding: 100px 10%; text-align: center; background-image: url('https://www.transparenttextures.com/patterns/pinstripe.png');">
+    <h2 style="font-family:'Special Elite'; font-size: 2.5rem;">Join the Inner Circle</h2>
+    <p style="margin-bottom:40px;">Get early access to famous recipies.</p>
+    <a href="@Url.Action("Register", "Account")" class="btn-custom">JOIN THE MEMBERSHIP</a>
+</section>

@@ -1,0 +1,283 @@
+﻿@model IEnumerable<IceCreamParlour.Models.ContactMessage>
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Messages - Mr. A's VIP</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-choco: #2c1e14;
+            --accent-gold: #c5a059;
+            --soft-cream: #fdfaf5;
+            --white: #ffffff;
+            --text-muted: #95a5a6;
+            --success-soft: #2ecc71;
+            --danger-soft: #e74c3c;
+            --sidebar-hover: #3d2b1f; /* Dashboard color */
+            --bg-body: #f8f6f2;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--primary-choco);
+            margin: 0;
+        }
+
+        /* --- SIDEBAR (100% DASHBOARD MATCH) --- */
+       /* --- Sidebar --- */
+        .sidebar {
+            width: 280px;
+            height: 100vh;
+            background: var(--primary-choco);
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 1000;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            border-right: 2px solid var(--accent-gold);
+        }
+
+        .sidebar-header h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--accent-gold);
+            text-align: center;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+            padding-bottom: 20px;
+        }
+
+
+        .nav-link {
+            color: #d7ccc8;
+            padding: 14px 18px;
+            border-radius: 15px; /* Dashboard rounded corners */
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            transition: all 0.4s ease;
+        }
+
+            .nav-link i {
+                margin-right: 15px;
+                color: var(--accent-gold);
+                font-size: 1.1rem;
+                width: 25px;
+            }
+
+            .nav-link:hover, .nav-link.active {
+                background: linear-gradient(45deg, var(--sidebar-hover), var(--primary-choco));
+                color: var(--white);
+                transform: translateX(5px);
+                box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            }
+
+        .btn-view-site {
+            margin-top: auto;
+            background: transparent;
+            border: 2px solid var(--accent-gold);
+            color: var(--accent-gold) !important;
+            font-weight: 600;
+            border-radius: 12px;
+            justify-content: center;
+        }
+
+        /* --- Main Content --- */
+        .main-content {
+            margin-left: 280px;
+            padding: 50px;
+        }
+
+        /* Table & Action Styles (Existing from your code) */
+        .table-card {
+            background: var(--white);
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.03);
+        }
+
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .status-new {
+            background: #fff4e5;
+            color: #d4a017;
+            border: 1px solid #ffe5b4;
+        }
+
+        .status-read {
+            background: #f0fdf4;
+            color: #166534;
+        }
+
+        .btn-action-vip {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+            border: 1px solid #eee;
+            background: white;
+            color: var(--primary-choco);
+            text-decoration: none;
+        }
+
+            .btn-action-vip:hover {
+                background: var(--accent-gold);
+                color: white;
+                border-color: var(--accent-gold);
+            }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h4>🍦 MR. A'S VIP</h4>
+        </div>
+        <nav>
+            <a href="@Url.Action("Dashboard", "Admin")" class="nav-link">
+                <i class="fas fa-layer-group"></i> Dashboard
+            </a>
+
+            <a href="@Url.Action("ManageContacts", "Admin")" class="nav-link active">
+                <i class="fas fa-envelope-open-text"></i> Manage Messages
+            </a>
+
+            <a href="@Url.Action("ManageOrders", "Admin")" class="nav-link">
+                <i class="fas fa-shopping-cart"></i> Manage Orders
+            </a>
+
+            <a href="@Url.Action("ManageBooks", "Admin")" class="nav-link">
+                <i class="fas fa-book-open"></i> Recipe Books
+            </a>
+
+            <a href="@Url.Action("Create", "Admin")" class="nav-link">
+                <i class="fas fa-plus-circle"></i> Add New Recipe
+            </a>
+
+            <a href="@Url.Action("ManageUsers", "Admin")" class="nav-link">
+                <i class="fas fa-users-cog"></i> Manage Users
+            </a>
+            <a href="@Url.Action("ManageFeedbacks", "Admin")" class="nav-link">
+                <i class="fas fa-comment-dots"></i> Manage Feedback
+            </a>
+        </nav>
+
+        <a href="/" class="nav-link btn-view-site">
+            <i class="fas fa-external-link-alt"></i> View Live Site
+        </a>
+    </div>
+
+    <div class="main-content">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show mb-4 border-0 shadow-sm" style="border-radius: 15px;">
+                <i class="fas fa-check-circle me-2"></i> @TempData["Success"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        <div class="d-flex justify-content-between align-items-end mb-5">
+            <div>
+                <span class="badge bg-dark mb-2">Communications</span>
+                <h2 style="font-family: 'Playfair Display'; font-weight: 800; font-size: 2.3rem;">Customer Inquiries</h2>
+                <p class="text-muted">Read and manage messages from your VIP customers.</p>
+            </div>
+            <div class="text-end">
+                <h3 class="fw-bold mb-0">@Model.Count()</h3>
+                <small class="text-uppercase text-muted fw-bold">Total Messages</small>
+            </div>
+        </div>
+
+        <div class="table-card">
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr class="text-muted small">
+                            <th>DATE</th>
+                            <th>CUSTOMER</th>
+                            <th>SUBJECT</th>
+                            <th>STATUS</th>
+                            <th class="text-end">ACTIONS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (!Model.Any())
+                        {
+                            <tr><td colspan="5" class="text-center py-5">No messages found.</td></tr>
+                        }
+                        @foreach (var item in Model)
+                        {
+                            <tr style="@(!item.IsRead ? "background: rgba(197,160,89,0.03);" : "")">
+                                <td class="small text-muted">@item.SubmittedDate.ToString("dd MMM yyyy")</td>
+                                <td>
+                                    <div class="fw-bold">@item.Name</div>
+                                    <div class="small text-muted">@item.Email</div>
+                                </td>
+                                <td><span class="fw-semibold">@item.Subject</span></td>
+                                <td>
+                                    <span class="status-badge @(item.IsRead ? "status-read" : "status-new")">
+                                        @(item.IsRead ? "Read" : "● New")
+                                    </span>
+                                </td>
+                                <td class="text-end">
+                                    <a href="@Url.Action("MessageDetails", "Admin", new { id = item.Id })" class="btn-action-vip me-1"><i class="fas fa-eye"></i></a>
+                                    <button class="btn-action-vip text-danger" onclick="confirmDeleteMsg('@item.Id', '@item.Name')"><i class="fas fa-trash-alt"></i></button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="deleteMsgModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content p-4 text-center border-0" style="border-radius: 25px; box-shadow: 0 10px 40px rgba(0,0,0,0.1);">
+                <div class="text-danger mb-3"><i class="fas fa-trash-alt fa-3x"></i></div>
+                <h4 class="fw-bold">Delete Message?</h4>
+                <p class="text-muted">Remove message from <strong id="delMsgName"></strong>?</p>
+                <form asp-controller="Admin" asp-action="DeleteMessage" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" id="delMsgId">
+                    <div class="mt-4">
+                        <button type="button" class="btn btn-light rounded-pill px-4 me-2" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-danger rounded-pill px-4">Delete Now</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function confirmDeleteMsg(id, name) {
+            document.getElementById('delMsgId').value = id;
+            document.getElementById('delMsgName').innerText = name;
+            new bootstrap.Modal(document.getElementById('deleteMsgModal')).show();
+        }
+    </script>
+</body>
+</html>

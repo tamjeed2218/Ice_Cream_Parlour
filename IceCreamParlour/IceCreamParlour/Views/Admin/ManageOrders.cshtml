@@ -1,0 +1,358 @@
+﻿@model IEnumerable<IceCreamParlour.Models.Order>
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Command Center - Mr. A's VIP</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-choco: #2c1e14;
+            --accent-gold: #c5a059;
+            --soft-cream: #fdfaf5;
+            --white: #ffffff;
+            --bg-body: #f8f6f2;
+            --sidebar-hover: #3d2b1f; /* Dashboard match */
+            --success-green: #28a745;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--primary-choco);
+            margin: 0;
+        }
+
+        /* --- SIDEBAR (100% DASHBOARD MATCH) --- */
+        .sidebar {
+            width: 280px;
+            height: 100vh;
+            background: var(--primary-choco);
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 1000;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            border-right: 2px solid var(--accent-gold);
+        }
+
+        .sidebar-header h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--accent-gold);
+            text-align: center;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+            padding-bottom: 20px;
+        }
+
+        .nav-link {
+            color: #d7ccc8;
+            padding: 14px 18px;
+            border-radius: 15px; /* Dashboard rounded */
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            transition: all 0.4s ease;
+        }
+
+            .nav-link i {
+                margin-right: 15px;
+                color: var(--accent-gold);
+                font-size: 1.1rem;
+                width: 25px;
+            }
+
+            .nav-link:hover, .nav-link.active {
+                background: linear-gradient(45deg, var(--sidebar-hover), var(--primary-choco));
+                color: var(--white);
+                transform: translateX(5px);
+                box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            }
+
+        .btn-view-site {
+            margin-top: auto;
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold) !important;
+            justify-content: center;
+            font-weight: 600;
+            border-radius: 12px;
+        }
+
+        /* --- Main Content --- */
+        .main-content {
+            margin-left: 280px;
+            padding: 50px;
+        }
+
+        /* --- Order Card Styles (Existing) --- */
+        .order-card {
+            background: white;
+            border-radius: 25px;
+            border: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            margin-bottom: 25px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+            .order-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+            }
+
+        .order-header {
+            background: var(--soft-cream);
+            padding: 18px 30px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .order-body {
+            padding: 30px;
+        }
+
+        .vip-input {
+            background: var(--soft-cream);
+            border: 1px solid #eee;
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+            .vip-input:focus {
+                border-color: var(--accent-gold);
+                background: white;
+                outline: none;
+            }
+
+        .btn-update {
+            background: var(--primary-choco);
+            color: var(--accent-gold) !important;
+            border: 2px solid var(--accent-gold);
+            padding: 10px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+            .btn-update:hover {
+                background: var(--accent-gold);
+                color: white !important;
+            }
+
+        .delivery-tracker {
+            border-left: 3px dashed var(--accent-gold);
+            padding-left: 20px;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h4>🍦 MR. A'S VIP</h4>
+        </div>
+        <nav class="flex-grow-1">
+            <a href="@Url.Action("Dashboard", "Admin")" class="nav-link">
+                <i class="fas fa-layer-group"></i> Dashboard
+            </a>
+            <a href="@Url.Action("ManageContacts", "Admin")" class="nav-link">
+                <i class="fas fa-envelope-open-text"></i> Manage Messages
+            </a>
+            <a href="@Url.Action("ManageOrders", "Admin")" class="nav-link active">
+                <i class="fas fa-shopping-cart"></i> Manage Orders
+            </a>
+            <a href="@Url.Action("ManageBooks", "Admin")" class="nav-link">
+                <i class="fas fa-book-open"></i> Recipe Books
+            </a>
+            <a href="@Url.Action("Create", "Admin")" class="nav-link">
+                <i class="fas fa-plus-circle"></i> Add New Recipe
+            </a>
+            <a href="@Url.Action("ManageUsers", "Admin")" class="nav-link">
+                <i class="fas fa-users-cog"></i> Manage Users
+            </a>
+            <a href="@Url.Action("ManageFeedbacks", "Admin")" class="nav-link">
+                <i class="fas fa-comment-dots"></i> Manage Feedback
+            </a>
+        </nav>
+        <a href="/" class="nav-link btn-view-site">
+            <i class="fas fa-external-link-alt"></i> View Live Site
+        </a>
+    </div>
+
+    <div class="main-content">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show rounded-4 shadow-sm mb-4 border-0" role="alert">
+                <i class="fas fa-check-circle me-2"></i> @TempData["Success"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        <div class="d-flex justify-content-between align-items-center mb-5">
+            <div>
+                <span class="badge bg-dark mb-2">Order Desk</span>
+                <h2 class="fw-bold" style="font-family: 'Playfair Display'; font-size: 2.5rem;">Order Management</h2>
+                <p class="text-muted">Edit delivery schedules and monitor customer requests.</p>
+            </div>
+            <div class="search-box">
+                <input type="text" id="orderSearch" class="form-control rounded-pill px-4 py-2 border-0 shadow-sm" style="width: 350px;" placeholder="Search Name, Order ID or Title..." onkeyup="filterOrders()">
+            </div>
+        </div>
+
+        <div id="ordersContainer">
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var order in Model)
+                {
+                    <div class="order-card" data-searchable="@order.Name @order.OrderId @order.RecipeTitle">
+                        <form asp-action="UpdateOrder" asp-controller="Admin" method="post">
+                            @Html.AntiForgeryToken()
+
+                            <input type="hidden" name="OrderId" value="@order.OrderId" />
+                            <input type="hidden" name="Email" value="@order.Email" />
+
+                            <div class="order-header">
+                                <div>
+                                    <span class="badge bg-primary rounded-pill me-2">#@order.OrderId</span>
+                                    <span class="text-muted small"><i class="far fa-calendar-alt me-1"></i> @order.OrderDate.ToString("dd MMM yyyy")</span>
+                                </div>
+                                <div>
+                                    @{
+                                        var statusColor = order.Status == "Delivered" ? "#d1e7dd" : order.Status == "Shipping" ? "#fff3cd" : "#f8d7da";
+                                        var textColor = order.Status == "Delivered" ? "#0f5132" : order.Status == "Shipping" ? "#856404" : "#842029";
+                                    }
+                                    <select name="Status" class="form-select-sm border-0 rounded-pill shadow-sm px-3 py-1 status-select"
+                                            style="background-color: @statusColor; color: @textColor; font-weight: 600;">
+                                        <option value="Pending" selected="@(order.Status == "Pending")">⏳ Pending</option>
+                                        <option value="Shipping" selected="@(order.Status == "Shipping")">🚚 Shipping</option>
+                                        <option value="Delivered" selected="@(order.Status == "Delivered")">✅ Delivered</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="order-body">
+                                <div class="row g-4">
+                                    <div class="col-md-4 border-end">
+                                        <label class="small fw-bold text-uppercase text-muted d-block mb-3">Customer Information</label>
+                                        <div class="mb-3">
+                                            <input type="text" name="Name" value="@order.Name" class="form-control vip-input mb-2" placeholder="Customer Name">
+                                            <textarea name="Address" class="form-control vip-input" rows="2" placeholder="Delivery Address">@order.Address</textarea>
+                                        </div>
+                                        <div class="p-2 bg-light rounded-3 small">
+                                            <i class="fas fa-envelope me-2 text-muted"></i> @order.Email
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4 border-end">
+                                        <label class="small fw-bold text-uppercase text-muted d-block mb-3">Items & Pricing</label>
+
+                                        <div class="d-flex align-items-center mb-3 p-2 border rounded-3 bg-white">
+                                            <div class="bg-primary bg-opacity-10 p-2 rounded-3 me-3 text-primary">
+                                                <i class="fas fa-book"></i>
+                                            </div>
+                                            <div class="overflow-hidden">
+                                                <small class="text-muted d-block" style="font-size: 0.7rem;">PRODUCT</small>
+                                                <span class="fw-bold text-truncate d-block">@(string.IsNullOrEmpty(order.RecipeTitle) ? "Recipe Title Missing" : order.RecipeTitle)</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="d-flex align-items-center mb-3">
+                                            <span class="h5 mb-0 fw-bold text-success">$@order.Cost.ToString("F2")</span>
+                                        </div>
+
+                                        <div class="delivery-tracker">
+                                            <label class="small d-block fw-bold text-muted">Est. Delivery (Days)</label>
+                                            <input type="number" name="DeliveryDays" value="@order.DeliveryDays" class="form-control vip-input w-50 mt-1" min="1">
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4 d-flex flex-column justify-content-between">
+                                        <div>
+                                            <label class="small fw-bold text-uppercase text-muted d-block mb-2">Internal Admin Notes</label>
+                                            <textarea name="Notes" class="form-control vip-input" rows="3" placeholder="Add notes for the team...">@order.Notes</textarea>
+                                        </div>
+                                        <div class="d-flex gap-2 mt-4 justify-content-end">
+                                            <button type="button" class="btn btn-outline-danger rounded-pill px-4 border-0" onclick="confirmDeleteOrder('@order.OrderId')">
+                                                <i class="fas fa-trash-alt"></i>
+                                            </button>
+                                            <button type="submit" class="btn btn-update shadow-sm">
+                                                <i class="fas fa-save me-2"></i> Update Order
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="text-center empty-state shadow-sm border">
+                    <div class="mb-4">
+                        <i class="fas fa-box-open fa-5x text-muted opacity-25"></i>
+                    </div>
+                    <h3 class="fw-bold">No Active Orders</h3>
+                    <p class="text-muted">Jab customers order karenge, wo yahan dikhenge.</p>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="modal fade" id="deleteOrderModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 border-0 shadow-lg">
+                <div class="modal-body p-5 text-center">
+                    <div class="mb-4 text-danger">
+                        <i class="fas fa-exclamation-circle fa-4x"></i>
+                    </div>
+                    <h3 class="fw-bold">Delete Order?</h3>
+                    <p class="text-muted">Kya aap waqai is order ko hatana chahte hain?</p>
+                    <form asp-action="DeleteOrder" asp-controller="Admin" method="post" id="deleteForm">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" id="targetOrderId" />
+                        <div class="mt-4 d-flex justify-content-center gap-2">
+                            <button type="button" class="btn btn-light rounded-pill px-4 border" data-bs-dismiss="modal">Exit</button>
+                            <button type="submit" class="btn btn-danger rounded-pill px-4 shadow">Delete</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function confirmDeleteOrder(id) {
+            document.getElementById('targetOrderId').value = id;
+            new bootstrap.Modal(document.getElementById('deleteOrderModal')).show();
+        }
+
+        function filterOrders() {
+            let input = document.getElementById('orderSearch').value.toLowerCase();
+            let cards = document.querySelectorAll('.order-card');
+            cards.forEach(card => {
+                let text = card.getAttribute('data-searchable').toLowerCase();
+                card.style.display = text.includes(input) ? "block" : "none";
+            });
+        }
+    </script>
+</body>
+</html>

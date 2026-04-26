@@ -1,0 +1,407 @@
+﻿@{
+    ViewData["Title"] = "Home - Mr. A's Ice Cream Parlour";
+    var freeDbRecipes = ViewBag.FreeRecipes as List<IceCreamParlour.Models.Recipe>;
+    var premiumDbRecipes = ViewBag.PremiumRecipes as List<IceCreamParlour.Models.Recipe>;
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+    :root {
+        --deep-cocoa: #2d1b15;
+        --rich-cocoa: #3e2723;
+        --accent-gold: #deb887;
+        --warm-cream: #fdfaf5;
+        --soft-tan: #ede7dd;
+    }
+
+    body {
+        background-color: var(--warm-cream);
+        font-family: 'Poppins', sans-serif;
+        color: var(--rich-cocoa);
+        background-image: url('https://www.transparenttextures.com/patterns/felt.png');
+    }
+
+    /* --- HERO SECTION --- */
+    .hero-slide {
+        min-height: 85vh;
+        display: flex;
+        align-items: center;
+        padding: 60px 10%;
+        background: linear-gradient(135deg, var(--deep-cocoa) 0%, var(--rich-cocoa) 100%);
+        color: var(--warm-cream);
+        clip-path: ellipse(150% 100% at 50% 0%);
+        gap: 50px;
+    }
+
+    .hero-content h1 {
+        font-family: 'Special Elite';
+        font-size: 4rem;
+        line-height: 1.1;
+    }
+
+    .hero-content span {
+        color: var(--accent-gold);
+    }
+
+    .image-collage {
+        position: relative;
+        width: 400px;
+        height: 400px;
+    }
+
+    .main-img {
+        width: 320px;
+        height: 320px;
+        object-fit: cover;
+        border: 10px solid var(--accent-gold);
+        border-radius: 50%;
+    }
+
+    .float-img {
+        width: 140px;
+        height: 140px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 5px solid white;
+        position: absolute;
+        animation: floatAnim 4s infinite ease-in-out;
+    }
+
+    .img-1 {
+        top: -10px;
+        right: -10px;
+    }
+
+    .img-2 {
+        bottom: -10px;
+        left: -10px;
+        animation-delay: 2s;
+    }
+
+    @@keyframes floatAnim {
+        0%, 100%
+
+    {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+
+    }
+
+    /* --- SECTION STYLING --- */
+    .section-header {
+        text-align: center;
+        margin: 80px 0 40px;
+    }
+
+        .section-header h2 {
+            font-family: 'Special Elite';
+            font-size: 2.8rem;
+        }
+
+        .section-header p {
+            font-family: 'Dancing Script';
+            color: var(--accent-gold);
+            font-size: 1.6rem;
+        }
+
+    /* --- CARD STYLING --- */
+    .recipe-card {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        transition: all 0.4s ease;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .card-img-wrapper {
+        position: relative;
+        overflow: hidden;
+        height: 320px;
+        background: #fcfcfc;
+    }
+
+    .recipe-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+    }
+
+    .recipe-card:hover img {
+        transform: scale(1.1);
+    }
+
+    /* --- BUTTONS --- */
+    .btn-ice {
+        background: linear-gradient(135deg, var(--accent-gold) 0%, #c5a072 100%);
+        color: var(--deep-cocoa) !important;
+        padding: 12px 35px;
+        font-family: 'Special Elite';
+        border-radius: 50px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-block;
+        transition: 0.3s;
+    }
+
+    .btn-ice-outline {
+        background: transparent;
+        color: white !important;
+        border: 2px solid white;
+        margin-left: 15px;
+    }
+
+    .view-btn {
+        font-weight: 600;
+        color: var(--accent-gold);
+        text-decoration: none;
+        border: 2px solid var(--accent-gold);
+        padding: 8px 25px;
+        border-radius: 50px;
+        transition: 0.3s;
+        margin-top: auto;
+    }
+
+        .view-btn:hover {
+            background: var(--accent-gold);
+            color: white !important;
+        }
+
+    .card-info {
+        padding: 25px;
+        text-align: center;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card-tag {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: var(--accent-gold);
+        color: white;
+        padding: 5px 15px;
+        font-family: 'Special Elite';
+        font-size: 0.7rem;
+        border-radius: 20px;
+        z-index: 2;
+    }
+
+    /* Locked Card */
+    .locked-card .blur-img {
+        filter: blur(12px) grayscale(100%);
+        opacity: 0.6;
+    }
+
+    .lock-icon {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 3.5rem;
+        color: var(--rich-cocoa);
+    }
+
+    .lock-overlay {
+        color: #d9534f;
+        border: 2px solid #d9534f;
+        padding: 8px 25px;
+        border-radius: 50px;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+        .lock-overlay:hover {
+            background: #d9534f;
+            color: white !important;
+        }
+
+    /* --- TESTIMONIALS --- */
+    .testimonial-card {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        position: relative;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        border-bottom: 4px solid var(--accent-gold);
+        transition: 0.3s;
+        height: 100%;
+    }
+
+    .user-avatar {
+        width: 50px;
+        height: 50px;
+        background: var(--deep-cocoa);
+        color: var(--accent-gold);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+    }
+
+    .form-control-custom {
+        border: 2px solid var(--soft-tan);
+        border-radius: 12px;
+        padding: 12px 20px;
+        margin-bottom: 20px;
+        background: var(--warm-cream);
+        width: 100%;
+    }
+
+    .submit-feedback-btn {
+        width: 100%;
+        background: var(--deep-cocoa);
+        color: white;
+        border: none;
+        padding: 15px;
+        border-radius: 12px;
+        font-family: 'Special Elite';
+        transition: 0.3s;
+    }
+</style>
+
+<div class="hero-slide">
+    <div class="hero-content">
+        <h4 style="font-family:'Dancing Script'; color:var(--accent-gold); font-size:2rem;">Artisanal Flavors</h4>
+        <h1>MR. "A" <span>PARLOUR_</span></h1>
+        <p>Explore our public archives or join the club to unlock 50+ world-famous ice cream secrets.</p>
+        <div class="mt-4">
+            <a href="@Url.Action("Register", "Account")" class="btn-ice">PREMIUM RECIPES</a>
+            <a href="#free-recipes" class="btn-ice btn-ice-outline">FREE RECIPES</a>
+        </div>
+    </div>
+    <div class="image-collage d-none d-lg-block">
+        <img src="/images/All pic Icecream/bananan choclate chi 2.jpg" class="float-img img-1" />
+        <img src="/images/All pic Icecream/chocolate almond 3.jpg" class="main-img" />
+        <img src="/images/Book/Fruit and nut.jpg" class="float-img img-2" />
+    </div>
+</div>
+
+<section class="container" id="free-recipes">
+    <div class="section-header">
+        <h2>Free Recipes</h2>
+        <p>Instant Access for Everyone</p>
+    </div>
+    <div class="row g-4">
+        @if (freeDbRecipes != null)
+        {
+            @foreach (var recipe in freeDbRecipes)
+            {
+                <div class="col-md-4">
+                    <div class="recipe-card free-card">
+                        <div class="card-img-wrapper">
+                            <img src="@recipe.ImagePath" alt="@recipe.Title" onerror="this.src='/images/All pic Icecream/choclate1.jpg';">
+                            <div class="card-tag">FREE</div>
+                        </div>
+                        <div class="card-info">
+                            <h5 style="font-weight:600;">@recipe.Title</h5>
+                            <a href="@Url.Action("FreeRecipes", "Recipe", new { id = recipe.Id })" class="view-btn">
+                                <i class="fas fa-unlock-alt me-1"></i> All Recipies
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</section>
+
+<section class="container mt-5">
+    <div class="section-header">
+        <h2>Exclusive Member Flavors</h2>
+        <p>Premium recipes for our community</p>
+    </div>
+    <div class="row g-4">
+        @if (premiumDbRecipes != null)
+        {
+            @foreach (var item in premiumDbRecipes)
+            {
+                <div class="col-md-4">
+                    @if (ViewBag.IsLoggedIn == true)
+                    {
+                        <div class="recipe-card premium-card">
+                            <div class="card-img-wrapper">
+                                <img src="@item.ImagePath" alt="@item.Title" onerror="this.src='/images/All pic Icecream/butterscotch 1.jpg';">
+                                <div class="card-tag" style="background: #2d1b15;">PREMIUM</div>
+                            </div>
+                            <div class="card-info">
+                                <h5 style="font-weight:600;">@item.Title</h5>
+                                <a href="@Url.Action("Details", "Recipe", new { id = item.Id })" class="view-btn">VIEW PREMIUM</a>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="recipe-card locked-card">
+                            <div class="card-img-wrapper">
+                                <img src="@item.ImagePath" class="blur-img" onerror="this.src='/images/All pic Icecream/butterscotch 1.jpg';">
+                                <div class="lock-icon"><i class="fa fa-lock"></i></div>
+                            </div>
+                            <div class="card-info">
+                                <h5 class="text-muted">@item.Title</h5>
+                                <a href="@Url.Action("Login", "Account")" class="lock-overlay">UNLOCK PREMIUM</a>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        }
+    </div>
+</section>
+
+<section class="container mt-5 mb-5">
+    <div class="section-header">
+        <h2>Guest Stories</h2>
+        <p>What the connoisseurs are saying</p>
+    </div>
+
+    <div class="row g-4 mb-5">
+        @if (ViewBag.Feedbacks != null)
+        {
+            foreach (var fb in (List<IceCreamParlour.Models.Feedback>)ViewBag.Feedbacks)
+            {
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <i class="fas fa-quote-left" style="color:var(--accent-gold); opacity:0.3; font-size:2rem;"></i>
+                        <p style="font-style:italic; margin: 15px 0;">"@fb.Message"</p>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="user-avatar">@(string.IsNullOrEmpty(fb.Name) ? "G" : fb.Name.Substring(0, 1).ToUpper())</div>
+                            <div>
+                                <h6 class="mb-0">@fb.Name</h6>
+                                <small class="text-muted">@fb.CreatedAt.ToString("MMM yyyy")</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="feedback-form-container text-center">
+                <h3 style="font-family:'Special Elite';">Drop a Review</h3>
+                <form asp-action="SubmitFeedback" asp-controller="Home" method="post" class="mt-4">
+                    <div class="row">
+                        <div class="col-md-6"><input type="text" name="Name" class="form-control-custom" placeholder="Your Name" required /></div>
+                        <div class="col-md-6"><input type="email" name="Email" class="form-control-custom" placeholder="Email" required /></div>
+                    </div>
+                    <textarea name="Message" class="form-control-custom" rows="4" placeholder="Your Experience..." required></textarea>
+                    <button type="submit" class="submit-feedback-btn">POST REVIEW</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>

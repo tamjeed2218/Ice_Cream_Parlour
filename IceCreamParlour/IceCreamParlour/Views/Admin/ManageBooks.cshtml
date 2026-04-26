@@ -1,0 +1,328 @@
+﻿@model IEnumerable<IceCreamParlour.Models.Book>
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Books - Mr. A's VIP</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-choco: #2c1e14;
+            --accent-gold: #c5a059;
+            --sidebar-hover: #3d2b1f;
+            --bg-body: #f8f6f2;
+            --white: #ffffff;
+            --soft-cream: #faf9f7;
+            --sidebar-width: 280px;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--primary-choco);
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* --- Sidebar (Dashboard Style) --- */
+        .sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: var(--primary-choco);
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 1050;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            border-right: 2px solid var(--accent-gold);
+        }
+
+        .sidebar-header h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--accent-gold);
+            text-align: center;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+            padding-bottom: 20px;
+        }
+
+        .nav-link {
+            color: #d7ccc8;
+            padding: 14px 18px;
+            border-radius: 15px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            text-decoration: none !important;
+            transition: all 0.4s ease;
+        }
+
+            .nav-link i {
+                margin-right: 15px;
+                color: var(--accent-gold);
+                font-size: 1.1rem;
+                width: 25px;
+            }
+
+            .nav-link:hover, .nav-link.active {
+                background: linear-gradient(45deg, var(--sidebar-hover), var(--primary-choco));
+                color: var(--white);
+                transform: translateX(5px);
+                box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            }
+
+        .btn-view-site {
+            margin-top: auto;
+            background: transparent !important;
+            border: 2px solid var(--accent-gold) !important;
+            color: var(--accent-gold) !important;
+            font-weight: 600;
+            border-radius: 12px;
+            justify-content: center;
+        }
+
+        /* --- Main Content --- */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding: 40px;
+            min-height: 100vh;
+        }
+
+        .glass-card {
+            background: var(--white);
+            border-radius: 25px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .book-img {
+            width: 55px;
+            height: 75px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .btn-save-vip {
+            background: var(--primary-choco);
+            color: var(--accent-gold) !important;
+            border: 2px solid var(--accent-gold);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+
+        .modal-header {
+            background: var(--primary-choco);
+            color: var(--accent-gold);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h4>🍦 MR. A'S VIP</h4>
+        </div>
+        <nav class="flex-grow-1">
+            <a href="@Url.Action("Dashboard", "Admin")" class="nav-link"><i class="fas fa-layer-group"></i> Dashboard</a>
+
+            <a href="@Url.Action("ManageContacts", "Admin")" class="nav-link">
+                <i class="fas fa-envelope-open-text"></i> Manage Messages
+            </a>
+
+            <a href="@Url.Action("ManageOrders", "Admin")" class="nav-link"><i class="fas fa-shopping-cart"></i> Manage Orders</a>
+            <a href="@Url.Action("ManageBooks", "Admin")" class="nav-link active"><i class="fas fa-book-open"></i> Recipe Books</a>
+            <a href="@Url.Action("Create", "Admin")" class="nav-link"><i class="fas fa-plus-circle"></i> Add New Recipe</a>
+            <a href="@Url.Action("ManageUsers", "Admin")" class="nav-link"><i class="fas fa-users-cog"></i> Manage Users</a>
+            <a href="@Url.Action("ManageFeedbacks", "Admin")" class="nav-link"><i class="fas fa-users-cog"></i> Manage Feedback</a>
+        </nav>
+
+        <a href="/" class="nav-link btn-view-site">
+            <i class="fas fa-external-link-alt"></i> View Live Site
+        </a>
+    </div>
+
+    <div class="main-content">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success border-0 shadow-sm mb-4 alert-dismissible fade show" role="alert">
+                <i class="fas fa-check-circle me-2"></i> @TempData["Success"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        <div class="header-section d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h1 class="fw-bold">Recipe Books</h1>
+                <p class="text-muted">Manage your premium digital collection.</p>
+            </div>
+            <button class="btn btn-save-vip" data-bs-toggle="modal" data-bs-target="#addBookModal">
+                <i class="fas fa-plus me-2"></i> Add New Book
+            </button>
+        </div>
+
+        <div class="glass-card">
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Cover</th>
+                            <th>Title</th>
+                            <th>Price</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var book in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <img src="@book.ImagePath" class="book-img" onerror="this.src='https://placehold.co/60x80?text=No+Cover'">
+                                </td>
+                                <td>
+                                    <div class="fw-bold">@book.Title</div>
+                                    <small class="text-muted">ID: #@book.BookId</small>
+                                </td>
+                                <td class="fw-bold text-success">$@book.Price</td>
+                                <td class="text-end">
+                                    <button class="btn btn-sm btn-outline-primary rounded-pill px-3 me-2"
+                                            onclick="openEditModal('@book.BookId', '@Html.Raw(book.Title.Replace("'", "\\'"))', '@book.Price', '@Html.Raw(book.Description?.Replace("'", "\\'").Replace("\r\n", " ").Replace("\n", " "))')">
+                                        <i class="fas fa-pen me-1"></i> Edit
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger rounded-circle"
+                                            onclick="confirmDelete('@book.BookId', '@Html.Raw(book.Title.Replace("'", "\\'"))')">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="addBookModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">Create New Recipe Book</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <form action="@Url.Action("AddBook", "Admin")" method="post" enctype="multipart/form-data">
+                    <div class="modal-body p-4">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Book Title</label>
+                            <input type="text" name="Title" class="form-control rounded-pill" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Price ($)</label>
+                            <input type="number" step="0.01" name="Price" class="form-control rounded-pill" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Description</label>
+                            <textarea name="Description" class="form-control" rows="3" style="border-radius:15px;"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Cover Image</label>
+                            <input type="file" name="cover" class="form-control" accept="image/*" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0">
+                        <button type="submit" class="btn btn-save-vip w-100">Save Recipe Book</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="editBookModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">Update Recipe Book</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <form asp-controller="Admin" asp-action="EditBook" method="post" enctype="multipart/form-data">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="BookId" id="editBookId">
+                    <div class="modal-body p-4">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Title</label>
+                            <input type="text" name="Title" id="editTitle" class="form-control rounded-pill" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Price ($)</label>
+                            <input type="number" step="0.01" name="Price" id="editPrice" class="form-control rounded-pill" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Description</label>
+                            <textarea name="Description" id="editDescription" class="form-control" rows="3" style="border-radius:15px;"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Change Cover (Optional)</label>
+                            <input type="file" name="cover" class="form-control" accept="image/*" />
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0">
+                        <button type="submit" class="btn btn-warning w-100 rounded-pill fw-bold">Update Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="deleteModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content text-center p-4 border-0 shadow">
+                <div class="mb-3">
+                    <i class="fas fa-trash-alt text-danger fa-3x"></i>
+                </div>
+                <h5 class="fw-bold">Are you sure?</h5>
+                <p class="text-muted small">You want to delete <br><b id="delTitle"></b>?</p>
+                <form action="@Url.Action("DeleteBook", "Admin")" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" id="delId">
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-danger rounded-pill">Yes, Delete</button>
+                        <button type="button" class="btn btn-light rounded-pill" data-bs-dismiss="modal">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function openEditModal(id, title, price, desc) {
+            document.getElementById('editBookId').value = id;
+            document.getElementById('editTitle').value = title;
+            document.getElementById('editPrice').value = price;
+            document.getElementById('editDescription').value = desc;
+            var myModal = new bootstrap.Modal(document.getElementById('editBookModal'));
+            myModal.show();
+        }
+
+        function confirmDelete(id, title) {
+            document.getElementById('delId').value = id;
+            document.getElementById('delTitle').innerText = title;
+            var myModal = new bootstrap.Modal(document.getElementById('deleteModal'));
+            myModal.show();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+﻿@model IEnumerable<IceCreamParlour.Models.Book>
+@{
+    ViewData["Title"] = "The Library - Mr. A's VIP";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+    :root {
+        --cream: #f2f2f2;
+        --accent-gold: #c5a059;
+        --primary-choco: #2c1e14;
+        --card-bg: #ffffff;
+        --text-muted: #888;
+        --btn-border: #e2d5c3;
+    }
+
+    body {
+        background: var(--cream);
+        font-family: 'Inter', sans-serif;
+        background-image: url('https://www.transparenttextures.com/patterns/felt.png');
+    }
+
+    /* 🔹 HERO SECTION 🔹 */
+    .book-hero {
+        background: linear-gradient(rgba(44, 30, 20, 0.85), rgba(44, 30, 20, 0.85)), url('https://images.unsplash.com/photo-1512820790803-83ca734da794?fit=crop&w=1350&q=80');
+        background-size: cover;
+        padding: 60px 0;
+        text-align: center;
+        color: white;
+        clip-path: polygon(0 0, 100% 0, 100% 90%, 0% 100%);
+        margin-bottom: 40px;
+    }
+
+        .book-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+        }
+
+    /* 🔹 CARD DESIGN (Optimized for Full Image) 🔹 */
+    .book-card {
+        background: var(--card-bg);
+        border-radius: 40px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+        transition: all 0.4s ease;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        border: none;
+        position: relative;
+    }
+
+        .book-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+    /* 🔹 IMAGE ADJUSTMENT 🔹 */
+    .img-frame {
+        width: 100%;
+        /* Height ko remove ya auto kar diya hai taaki image poori aaye */
+        overflow: hidden;
+        margin: 0;
+        line-height: 0; /* Extra space niche se khatam karne ke liye */
+    }
+
+        .img-frame img {
+            width: 100%;
+            height: auto; /* Image ki asli proportion save rahegi */
+            display: block;
+            /* Agar aap chahte hain image bilkul bhi na kate to 'contain' use karen,
+               lekin 'cover' tabhi hatayen jab image ka size almost same ho */
+        }
+
+    .price-tag {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: rgba(255, 255, 255, 0.95);
+        color: var(--primary-choco);
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        z-index: 10;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .content-frame {
+        padding: 25px 25px 35px 25px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        flex-grow: 1;
+    }
+
+    .book-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--primary-choco);
+        margin-bottom: 12px;
+    }
+
+    .book-desc {
+        font-style: italic;
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        line-height: 1.5;
+        margin-bottom: 25px;
+        display: -webkit-box;
+        -webkit-line-clamp: 3; /* Description ko thoda space zyada diya hai */
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .btn-buy-now {
+        display: inline-block;
+        padding: 12px 40px;
+        border: 1.8px solid var(--btn-border);
+        background: transparent;
+        color: #b08d72 !important;
+        text-decoration: none !important;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        letter-spacing: 1px;
+        transition: 0.3s;
+        text-transform: uppercase;
+        width: fit-content;
+        margin: 0 auto;
+    }
+
+        .btn-buy-now:hover {
+            background: var(--primary-choco);
+            border-color: var(--primary-choco);
+            color: var(--accent-gold) !important;
+        }
+</style>
+
+<div class="book-hero">
+    <h1>The Open Archives</h1>
+    <p>Premium Wisdom from Mr. A's Private Collection</p>
+</div>
+
+<div class="container mb-5">
+    <div class="row g-4">
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var book in Model)
+            {
+                <div class="col-lg-4 col-md-6">
+                    <div class="book-card">
+                        <div class="price-tag">$@book.Price</div>
+
+                        <div class="img-frame">
+                            @* Niche wala src dhyan se check karen *@
+                            <img src="@book.ImagePath" alt="@book.Title" onerror="this.src='/images/default-book.jpg';">
+                        </div>
+
+                        <div class="content-frame">
+                            <div>
+                                <h3 class="book-title">@book.Title</h3>
+                                <p class="book-desc">
+                                    "@book.Description"
+                                </p>
+                            </div>
+
+                            @* Index.cshtml mein button ko aise change karein *@
+                            <a asp-controller="Book" asp-action="Buy" asp-route-id="@book.BookId" class="btn-buy-now">BUY NOW</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12 text-center py-5">
+                <i class="fas fa-book-open fa-4x mb-4" style="color: var(--accent-gold); opacity: 0.3;"></i>
+                <h2 style="font-family: 'Playfair Display'; color: var(--primary-choco);">Library is Currently Quiet</h2>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,294 @@
+﻿@model IceCreamParlour.Models.ContactMessage
+@{
+    ViewData["Title"] = "Inquiry Details";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - Mr. A's VIP</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-choco: #2c1e14;
+            --accent-gold: #c5a059;
+            --soft-cream: #fdfaf5;
+            --white: #ffffff;
+            --bg-body: #f8f6f2;
+            --sidebar-hover: #3d2b1f; /* Dashboard se liya gaya */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--primary-choco);
+            margin: 0;
+        }
+
+        /* --- Sidebar (Dashboard Style) --- */
+        .sidebar {
+            width: 280px;
+            height: 100vh;
+            background: var(--primary-choco);
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 1000;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            border-right: 2px solid var(--accent-gold);
+        }
+
+        .sidebar-header h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--accent-gold);
+            text-align: center;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+            padding-bottom: 20px;
+        }
+
+        .nav-link {
+            color: #d7ccc8;
+            padding: 14px 18px;
+            border-radius: 15px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            transition: all 0.4s ease;
+        }
+
+            .nav-link i {
+                margin-right: 15px;
+                color: var(--accent-gold);
+                font-size: 1.1rem;
+                width: 25px; /* Dashboard ki tarah fixed width */
+            }
+
+            .nav-link:hover, .nav-link.active {
+                background: linear-gradient(45deg, var(--sidebar-hover), var(--primary-choco));
+                color: var(--white);
+                transform: translateX(5px);
+                box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            }
+
+        .btn-view-site {
+            margin-top: auto; /* Bottom par push karne ke liye */
+            background: transparent;
+            border: 2px solid var(--accent-gold);
+            color: var(--accent-gold) !important;
+            font-weight: 600;
+            border-radius: 12px;
+            justify-content: center;
+        }
+
+        /* --- Main Content --- */
+        .main-content {
+            margin-left: 280px;
+            padding: 50px;
+            position: relative;
+        }
+
+        .detail-card {
+            background: var(--white);
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+            border: none;
+        }
+
+        .detail-header {
+            background: var(--primary-choco);
+            color: white;
+            padding: 40px;
+            border-bottom: 4px solid var(--accent-gold);
+        }
+
+        .detail-body {
+            padding: 50px;
+            background: var(--soft-cream);
+        }
+
+        .info-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent-gold);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .message-box {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            border-left: 6px solid var(--accent-gold);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.02);
+        }
+
+        .reply-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(197, 160, 89, 0.2);
+            margin-top: 40px;
+        }
+
+        .btn-reply-vip {
+            background: var(--primary-choco);
+            color: var(--accent-gold) !important;
+            border: 2px solid var(--accent-gold);
+            padding: 12px 45px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+            .btn-reply-vip:hover {
+                background: var(--accent-gold);
+                color: white !important;
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(197, 160, 89, 0.3);
+            }
+
+        .alert {
+            border-radius: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h4>🍦 MR. A'S VIP</h4>
+        </div>
+        <nav>
+            <a href="@Url.Action("Dashboard", "Admin")" class="nav-link">
+                <i class="fas fa-layer-group"></i> Dashboard
+            </a>
+
+            <a href="@Url.Action("ManageContacts", "Admin")" class="nav-link active">
+                <i class="fas fa-envelope-open-text"></i> Manage Messages
+            </a>
+
+            <a href="@Url.Action("ManageOrders", "Admin")" class="nav-link">
+                <i class="fas fa-shopping-cart"></i> Manage Orders
+            </a>
+
+            <a href="@Url.Action("ManageBooks", "Admin")" class="nav-link">
+                <i class="fas fa-book-open"></i> Recipe Books
+            </a>
+
+            <a href="@Url.Action("Create", "Admin")" class="nav-link">
+                <i class="fas fa-plus-circle"></i> Add New Recipe
+            </a>
+
+            <a href="@Url.Action("ManageUsers", "Admin")" class="nav-link">
+                <i class="fas fa-users-cog"></i> Manage Users
+            </a>
+
+            <a href="@Url.Action("ManageFeedbacks", "Admin")" class="nav-link">
+                <i class="fas fa-comment-dots"></i> Manage Feedback
+            </a>
+        </nav>
+
+        <a href="/" class="nav-link btn-view-site">
+            <i class="fas fa-external-link-alt"></i> View Live Site
+        </a>
+    </div>
+
+    <div class="main-content">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success border-0 shadow-sm mb-4">
+                <i class="fas fa-check-circle me-2"></i> @TempData["Success"]
+            </div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger border-0 shadow-sm mb-4">
+                <i class="fas fa-exclamation-triangle me-2"></i> @TempData["Error"]
+            </div>
+        }
+
+        <div class="mb-4">
+            <a href="@Url.Action("ManageContacts", "Admin")" class="text-decoration-none text-muted small fw-bold">
+                <i class="fas fa-chevron-left me-1"></i> BACK TO INBOX
+            </a>
+        </div>
+
+        <div class="detail-card">
+            <div class="detail-header d-flex justify-content-between align-items-center">
+                <div>
+                    <h2 class="mb-1" style="font-family: 'Playfair Display';">Message Inquiry</h2>
+                    <p class="mb-0 opacity-75">Received: @Model.SubmittedDate.ToString("MMM dd, yyyy")</p>
+                </div>
+                <div class="badge rounded-pill bg-light text-dark px-3 py-2">ID: #MSG-@Model.Id</div>
+            </div>
+
+            <div class="detail-body">
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="info-label">Customer</div>
+                        <h4 class="fw-bold">@Model.Name</h4>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <div class="info-label">Email</div>
+                        <h4 class="fw-bold text-muted">@Model.Email</h4>
+                    </div>
+                    <div class="col-12">
+                        <div class="info-label">Subject</div>
+                        <h3 class="fw-bold">@Model.Subject</h3>
+                        <div class="message-box mt-2">@Model.Message</div>
+                    </div>
+                </div>
+
+                <div class="reply-card shadow-sm">
+                    <h3 class="mb-4 text-center" style="font-family: 'Dancing Script'; font-size: 2rem; color: var(--accent-gold);">Send VIP Response</h3>
+
+                    <form asp-action="SendVipReply" asp-controller="Admin" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@Model.Id" />
+
+                        <div class="mb-3">
+                            <label class="info-label">Your Official Reply</label>
+                            <textarea name="replyMessage" class="form-control border-0 bg-light" rows="5" placeholder="Write your response..." required style="border-radius: 15px; padding: 20px;">Dear @Model.Name,&#10;&#10;Thank you for contacting Mr. A's VIP Parlour. Regarding your message about "@Model.Subject", we would like to inform you that...</textarea>
+                        </div>
+
+                        <div class="text-center">
+                            <button type="submit" class="btn-reply-vip shadow">
+                                <i class="fas fa-paper-plane me-2"></i> Deliver Reply Now
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="mt-5 text-center">
+                    <form asp-action="DeleteMessage" asp-route-id="@Model.Id" method="post" onsubmit="return confirm('Delete permanently?')">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-sm text-danger opacity-50 fw-bold border-0 bg-transparent">
+                            <i class="fas fa-trash me-1"></i> REMOVE RECORD
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

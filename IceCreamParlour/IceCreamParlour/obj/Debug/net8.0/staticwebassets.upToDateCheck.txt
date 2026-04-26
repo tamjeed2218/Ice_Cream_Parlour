@@ -1,0 +1,210 @@
+wwwroot\css\site.css
+wwwroot\favicon.ico
+wwwroot\images\039c0acd-787b-4291-903d-fe72728023ce.jpg
+wwwroot\images\09f23c25-4d70-4d2b-a0b1-aac37b32227f.jpg
+wwwroot\images\1a4b6351-a7ea-449c-964e-f6ac15919c27.jpg
+wwwroot\images\224cf6cf-4dce-41e2-bdc8-db10f2369158.jpg
+wwwroot\images\268f55fb-b037-4448-a3f1-2d2991d157f6.jpg
+wwwroot\images\283f4ef2-3c14-4a2b-b33c-3fdacdfca86e.jpg
+wwwroot\images\42ad03e1-16be-49bb-b423-b4f068b17f6d.jpg
+wwwroot\images\43936b27-493e-4b21-856b-461b096af4ac.jpg
+wwwroot\images\4900b787-3242-41bb-9af4-ebfba064a88b.jpg
+wwwroot\images\4bb56cac-bc30-48d0-b026-29b9b53ae7b8.jpg
+wwwroot\images\54dd0ed5-aceb-4f3e-9a56-526090fd3bab.jpg
+wwwroot\images\55eb9889-55da-43ee-8081-3d9e349a4fb8.jpg
+wwwroot\images\625246bb-f768-4f6a-8ff6-257a8d61fecc.jpg
+wwwroot\images\6cf23b0c-5549-4644-85aa-fd378dda1d4e.jpg
+wwwroot\images\8454bf1d-ae42-4d15-a616-e07cf6b3134d.jpg
+wwwroot\images\8972c4a4-9d00-4a31-af5f-730079865814.jpg
+wwwroot\images\a2210aab-54d1-468e-9a99-2f13bf745e9f.jpg
+wwwroot\images\a8c8f4f4-5aa3-4eab-8d9d-6d7d86f74f99.jpg
+wwwroot\images\All pic Icecream\Banana 1.jpg
+wwwroot\images\All pic Icecream\Banana 2.jpg
+wwwroot\images\All pic Icecream\Banana 3.jpg
+wwwroot\images\All pic Icecream\Banana 4.jpg
+wwwroot\images\All pic Icecream\bananan choclate chi 1.jpg
+wwwroot\images\All pic Icecream\bananan choclate chi 2.jpg
+wwwroot\images\All pic Icecream\bananan choclate chi 3.jpg
+wwwroot\images\All pic Icecream\bananan choclate chi 4.jpg
+wwwroot\images\All pic Icecream\bananan choclate chi 5.jpg
+wwwroot\images\All pic Icecream\Black currant1.jpg
+wwwroot\images\All pic Icecream\Black currant2.jpg
+wwwroot\images\All pic Icecream\Black currant3.jpg
+wwwroot\images\All pic Icecream\Black currant4.jpg
+wwwroot\images\All pic Icecream\Black currant5.jpg
+wwwroot\images\All pic Icecream\butterscotch 1.jpg
+wwwroot\images\All pic Icecream\butterscotch 2.jpg
+wwwroot\images\All pic Icecream\butterscotch 3.jpg
+wwwroot\images\All pic Icecream\chasew caramel 1.jpg
+wwwroot\images\All pic Icecream\chasew caramel 2.jpg
+wwwroot\images\All pic Icecream\chasew caramel 3.jpg
+wwwroot\images\All pic Icecream\chasew caramel 4.jpg
+wwwroot\images\All pic Icecream\cheery 1.jpg
+wwwroot\images\All pic Icecream\cheery 3.jpg
+wwwroot\images\All pic Icecream\cheery 4.jpg
+wwwroot\images\All pic Icecream\cheery 5.jpg
+wwwroot\images\All pic Icecream\cheery2.jpg
+wwwroot\images\All pic Icecream\choclate1.jpg
+wwwroot\images\All pic Icecream\choclate2.jpg
+wwwroot\images\All pic Icecream\choclate3.jpg
+wwwroot\images\All pic Icecream\choclate4.jpg
+wwwroot\images\All pic Icecream\choclate5.jpg
+wwwroot\images\All pic Icecream\chocolate almond 1.jpg
+wwwroot\images\All pic Icecream\chocolate almond 2.jpg
+wwwroot\images\All pic Icecream\chocolate almond 3.jpg
+wwwroot\images\All pic Icecream\chocolate almond 4.jpg
+wwwroot\images\All pic Icecream\chocolate truffle 1.jpg
+wwwroot\images\All pic Icecream\chocolate truffle 2.jpg
+wwwroot\images\All pic Icecream\chocolate truffle 3.jpg
+wwwroot\images\All pic Icecream\chocolate truffle 4.jpg
+wwwroot\images\All pic Icecream\coffee 1.jpg
+wwwroot\images\All pic Icecream\coffee 2.jpg
+wwwroot\images\All pic Icecream\cofffee 3.jpg
+wwwroot\images\All pic Icecream\cofffee 4.jpg
+wwwroot\images\All pic Icecream\cofffee 5.jpg
+wwwroot\images\All pic Icecream\fruit and nut 1.jpg
+wwwroot\images\All pic Icecream\fruit and nut 2.jpg
+wwwroot\images\All pic Icecream\fruit and nut 3.jpg
+wwwroot\images\All pic Icecream\fruit and nut 4.jpg
+wwwroot\images\All pic Icecream\kiwi fruit 1.jpg
+wwwroot\images\All pic Icecream\kiwi fruit 2.jpg
+wwwroot\images\All pic Icecream\kiwi fruit 3.jpg
+wwwroot\images\All pic Icecream\kiwi fruit 4.jpg
+wwwroot\images\All pic Icecream\kiwi fruit 5.jpg
+wwwroot\images\All pic Icecream\mango 1.jpg
+wwwroot\images\All pic Icecream\mango 2.jpg
+wwwroot\images\All pic Icecream\mango 5.jpg
+wwwroot\images\All pic Icecream\mango3.jpg
+wwwroot\images\All pic Icecream\mango4.jpg
+wwwroot\images\All pic Icecream\pineapple  1.jpg
+wwwroot\images\All pic Icecream\pineapple  4.jpg
+wwwroot\images\All pic Icecream\pineapple 2.jpg
+wwwroot\images\All pic Icecream\pineapple 3.jpg
+wwwroot\images\All pic Icecream\pineapple 5.jpg
+wwwroot\images\All pic Icecream\pistachio 1.jpg
+wwwroot\images\All pic Icecream\pistachio 2.jpg
+wwwroot\images\All pic Icecream\pistachio 3.jpg
+wwwroot\images\All pic Icecream\pistachio 4.jpg
+wwwroot\images\All pic Icecream\pistachio 5.jpg
+wwwroot\images\All pic Icecream\strawbery 2.jpg
+wwwroot\images\All pic Icecream\strawbery 3.jpg
+wwwroot\images\All pic Icecream\strawbery 4.jpg
+wwwroot\images\All pic Icecream\strawbery 5.jpg
+wwwroot\images\All pic Icecream\strawebery1.jpg
+wwwroot\images\All pic Icecream\vanilla and strawberry 1.jpg
+wwwroot\images\All pic Icecream\vanilla and strawberry 2.jpg
+wwwroot\images\All pic Icecream\vanilla and strawberry 3.jpg
+wwwroot\images\All pic Icecream\vanilla and strawberry 4.jpg
+wwwroot\images\All pic Icecream\walnut 1.jpg
+wwwroot\images\All pic Icecream\walnut 2.jpg
+wwwroot\images\All pic Icecream\walnut 3.jpg
+wwwroot\images\All pic Icecream\walnut 4.jpg
+wwwroot\images\All pic Icecream\walnut 5.jpg
+wwwroot\images\b415e0d8-e970-4f19-bb85-192dc8bcc71f.jpg
+wwwroot\images\b473b4dc-ca5a-4044-a3d1-9718fad11248.jpg
+wwwroot\images\Book\Banana Chocolate chip.jpg
+wwwroot\images\Book\Banana.jpg
+wwwroot\images\Book\Black currant.jpg
+wwwroot\images\Book\Butterscotch.jpg
+wwwroot\images\Book\Cashew Caramel crunch.jpg
+wwwroot\images\Book\Cherry.jpg
+wwwroot\images\Book\Chocolate almond.jpg
+wwwroot\images\Book\Chocolate chip front.jpg
+wwwroot\images\Book\Chocolate truffle.jpg
+wwwroot\images\Book\Coffee.jpg
+wwwroot\images\Book\Fruit and nut.jpg
+wwwroot\images\Book\Kiwi fruit.jpg
+wwwroot\images\Book\Mango.jpg
+wwwroot\images\Book\Pineapple.jpg
+wwwroot\images\Book\Pistachio.jpg
+wwwroot\images\Book\Strawberry.jpg
+wwwroot\images\Book\Vanilla and strawberry (two in one).jpg
+wwwroot\images\Book\Walnut.jpg
+wwwroot\images\c38d1ab0-2226-4b10-af24-73cc5c12a080.jpg
+wwwroot\images\c919c426-2c31-47b9-9595-f7f0a6e1110e.jpg
+wwwroot\images\cf5ca921-646d-4f06-8cfe-dc3069f8e0eb.jpg
+wwwroot\images\cfba6e99-405d-4f6a-aac6-99243eb84203.jpg
+wwwroot\images\d5b672a6-3498-45fb-a947-c808b70c2565.jpg
+wwwroot\images\fcf8c28d-9a0b-4acc-a810-f4b28c703295.jpg
+wwwroot\images\Home\card1.jpg
+wwwroot\images\Home\pic1.jpg
+wwwroot\images\Home\pic2.jfif
+wwwroot\images\Home\pic2.jpg
+wwwroot\images\recipes\5aa6714a-7ba0-4cca-8e20-d226766dd20d.jpg
+wwwroot\images\recipes\5b9ebfcc-a34d-4f15-8e4b-6684ba1d019a.jpg
+wwwroot\images\recipes\6dffe119-a998-46d9-91f4-a0c9b080fc6d.jpg
+wwwroot\images\recipes\d4dc1c0b-9293-4090-9478-a3d1b2ad6c9f.jpg
+wwwroot\images\recipes\f5e51e71-1668-43cb-b15d-ebb20aa8fd88.jpg
+wwwroot\js\site.js
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.min.css.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.esm.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.esm.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.esm.min.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.esm.min.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.min.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.min.js.map
+wwwroot\lib\bootstrap\LICENSE
+wwwroot\lib\jquery-validation-unobtrusive\jquery.validate.unobtrusive.js
+wwwroot\lib\jquery-validation-unobtrusive\jquery.validate.unobtrusive.min.js
+wwwroot\lib\jquery-validation-unobtrusive\LICENSE.txt
+wwwroot\lib\jquery-validation\dist\additional-methods.js
+wwwroot\lib\jquery-validation\dist\additional-methods.min.js
+wwwroot\lib\jquery-validation\dist\jquery.validate.js
+wwwroot\lib\jquery-validation\dist\jquery.validate.min.js
+wwwroot\lib\jquery-validation\LICENSE.md
+wwwroot\lib\jquery\dist\jquery.js
+wwwroot\lib\jquery\dist\jquery.min.js
+wwwroot\lib\jquery\dist\jquery.min.map
+wwwroot\lib\jquery\LICENSE.txt
+wwwroot\uploads\books\22c6a30f-11e2-4803-82a4-e86ad0c9022e.jpg
+wwwroot\uploads\books\2874f961-b420-479e-afbd-bd9978c97507.jpg
+wwwroot\uploads\books\2dcbf7b4-a4da-461d-96ff-bde0c09abf7c.jpg
+wwwroot\uploads\books\37b2ea8c-90ff-4e63-89df-b1cda19b2c51.jpg
+wwwroot\uploads\books\55aca2d0-3fe8-4a2b-af69-82184df03531.jpg
+wwwroot\uploads\books\577cc048-02f0-49a7-bc19-e884d710f9c5.jpg
+wwwroot\uploads\books\76e79d3b-c14e-435b-9217-3763404c6aad.jpg
+wwwroot\uploads\books\9e30cbfd-0e6c-460c-8f6f-4a7be8381a6a.jpg
+wwwroot\uploads\books\b7620b1e-6d88-4c00-aa36-1ab302f58a9b.jpg
+wwwroot\uploads\books\cf0b24e4-8057-4ef4-8d49-0be4a7bd0f00.jpg
+wwwroot\uploads\books\dcf82049-7b75-4e28-b1fb-24e51e39d6ee.jpg
+wwwroot\uploads\books\dfc9cc72-02fc-4866-a7af-83640a8433d9.jpg
+wwwroot\uploads\books\f33f2d61-d0f9-4297-980d-cae4934f53ce.jpg
+wwwroot\uploads\books\fc322cee-19f7-42fb-b439-4e6c83eb90fd.jpg
+wwwroot\uploads\books\fc798be9-b07f-4a92-9725-c09ef105a339.jpg

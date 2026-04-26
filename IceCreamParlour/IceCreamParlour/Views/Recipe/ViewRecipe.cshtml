@@ -1,0 +1,216 @@
+﻿@model IceCreamParlour.Models.Recipe
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    /* Global Reset for ViewRecipe */
+    body {
+        background-color: #fdf1e6 !important;
+        font-family: 'Plus Jakarta Sans', sans-serif !important;
+        color: #3b1f1b !important;
+        margin: 0 !important;
+    }
+
+    .recipe-container {
+        max-width: 1100px !important;
+        margin: 40px auto !important;
+        background: #ffffff !important;
+        border-radius: 30px !important;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.1) !important;
+        overflow: hidden !important;
+    }
+
+    /* Hero Section: Image Left, Info Right */
+    .recipe-hero-flex {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        background: #fff !important;
+        border-bottom: 2px solid #f2f2f2 !important;
+    }
+
+    .hero-img-box {
+        flex: 1 1 500px !important;
+        height: 500px !important;
+    }
+
+        .hero-img-box img {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
+        }
+
+    .hero-text-box {
+        flex: 1 1 400px !important;
+        padding: 50px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+    }
+
+    .premium-tag {
+        display: inline-block !important;
+        background: #c97c5d !important;
+        color: #fff !important;
+        padding: 6px 15px !important;
+        border-radius: 50px !important;
+        font-size: 12px !important;
+        font-weight: 700 !important;
+        margin-bottom: 15px !important;
+        width: fit-content !important;
+    }
+
+    .main-title {
+        font-family: 'Playfair Display', serif !important;
+        font-size: 3.5rem !important;
+        margin-bottom: 20px !important;
+        color: #3b1f1b !important;
+    }
+
+    /* Content Grid: Ingredients Left, Steps Right */
+    .recipe-content-grid {
+        display: grid !important;
+        grid-template-columns: 350px 1fr !important;
+        gap: 0 !important;
+    }
+
+    .ingredients-side {
+        background: #fafafa !important;
+        padding: 40px !important;
+        border-right: 1px solid #eee !important;
+    }
+
+    .steps-side {
+        padding: 40px !important;
+        background: #fff !important;
+    }
+
+    .section-title {
+        font-family: 'Playfair Display', serif !important;
+        font-size: 1.8rem !important;
+        color: #c97c5d !important;
+        margin-bottom: 25px !important;
+        display: block !important;
+        border-bottom: 2px solid #fdf1e6 !important;
+        padding-bottom: 10px !important;
+    }
+
+    .ing-item {
+        margin-bottom: 12px !important;
+        display: flex !important;
+        align-items: center !important;
+        font-size: 1.05rem !important;
+    }
+
+        .ing-item i {
+            color: #c97c5d !important;
+            margin-right: 12px !important;
+            font-size: 8px !important;
+        }
+
+    .step-row {
+        display: flex !important;
+        gap: 20px !important;
+        margin-bottom: 30px !important;
+    }
+
+    .step-num {
+        font-family: 'Playfair Display', serif !important;
+        font-size: 2.2rem !important;
+        color: #c97c5d !important;
+        opacity: 0.2 !important;
+        font-weight: 800 !important;
+        line-height: 1 !important;
+    }
+
+    .step-desc {
+        font-size: 1.1rem !important;
+        line-height: 1.7 !important;
+        padding-top: 5px !important;
+    }
+
+    .btn-back {
+        display: inline-block !important;
+        margin-top: 20px !important;
+        padding: 12px 30px !important;
+        background: #3b1f1b !important;
+        color: #fff !important;
+        text-decoration: none !important;
+        border-radius: 5px !important;
+        transition: 0.3s !important;
+    }
+
+        .btn-back:hover {
+            background: #c97c5d !important;
+        }
+
+    @@media (max-width: 850px) {
+        .recipe-content-grid
+
+    {
+        grid-template-columns: 1fr !important;
+    }
+
+    .hero-img-box {
+        height: 300px !important;
+    }
+
+    .main-title {
+        font-size: 2.5rem !important;
+    }
+
+    }
+</style>
+
+<div class="recipe-container">
+    <div class="recipe-hero-flex">
+        <div class="hero-img-box">
+            <img src="@Model.ImagePath" alt="@Model.Title">
+        </div>
+        <div class="hero-text-box">
+            @if (!Model.IsFree)
+            {
+                <span class="premium-tag"><i class="fas fa-star"></i> PREMIUM RECIPE</span>
+            }
+            <h1 class="main-title">@Model.Title</h1>
+            <p style="font-style: italic; color: #7a5c5a; font-size: 1.1rem;">"@Model.Description"</p>
+        </div>
+    </div>
+
+    <div class="recipe-content-grid">
+        <aside class="ingredients-side">
+            <span class="section-title">Ingredients</span>
+            @if (!string.IsNullOrEmpty(Model.Ingredients))
+            {
+                foreach (var item in Model.Ingredients.Split(new[] { ',', '\n', '\r' }, StringSplitOptions.RemoveEmptyEntries))
+                {
+                    <div class="ing-item">
+                        <i class="fas fa-circle"></i> @item.Trim()
+                    </div>
+                }
+            }
+        </aside>
+
+        <main class="steps-side">
+            <span class="section-title">Preparation Steps</span>
+            @if (!string.IsNullOrEmpty(Model.Instructions))
+            {
+                var steps = Model.Instructions.Split(new[] { '\n', '\r' }, StringSplitOptions.RemoveEmptyEntries);
+                for (int i = 0; i < steps.Length; i++)
+                {
+                    <div class="step-row">
+                        <div class="step-num">@(i + 1)</div>
+                        <div class="step-desc">@steps[i].Trim()</div>
+                    </div>
+                }
+            }
+
+            <a href="javascript:history.back()" class="btn-back">
+                <i class="fas fa-arrow-left"></i> &nbsp; Back to Recipes
+            </a>
+        </main>
+    </div>
+</div>

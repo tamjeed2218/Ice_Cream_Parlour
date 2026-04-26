@@ -1,0 +1,241 @@
+﻿@model IceCreamParlour.Models.Recipe
+
+@{
+    ViewData["Title"] = "Add Recipe - Mr. A's Ice Cream Parlour";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+    :root {
+        --deep-cocoa: #2d1b15;
+        --rich-cocoa: #3e2723;
+        --accent-gold: #deb887;
+        --warm-cream: #fdfaf5;
+        --soft-tan: #ede7dd;
+    }
+
+    body {
+        background-color: var(--warm-cream);
+        font-family: 'Poppins', sans-serif;
+        color: var(--rich-cocoa);
+        background-image: url('https://www.transparenttextures.com/patterns/felt.png');
+        margin: 0;
+        padding: 0;
+    }
+
+    .add-hero {
+        min-height: 35vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 10%;
+        background: linear-gradient(135deg, var(--deep-cocoa) 0%, var(--rich-cocoa) 100%);
+        color: var(--warm-cream);
+        text-align: center;
+        clip-path: ellipse(150% 100% at 50% 0%);
+    }
+
+        .add-hero h1 {
+            font-family: 'Special Elite';
+            font-size: 3.5rem;
+            margin: 0;
+        }
+
+            .add-hero h1 span {
+                color: var(--accent-gold);
+            }
+
+        .add-hero p {
+            font-family: 'Dancing Script';
+            color: var(--accent-gold);
+            font-size: 1.6rem;
+            margin-top: 10px;
+        }
+
+    .form-container {
+        max-width: 750px;
+        margin: -50px auto 60px;
+        background: white;
+        padding: 50px;
+        border-radius: 30px;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        border: 1px solid var(--soft-tan);
+        position: relative;
+        z-index: 10;
+    }
+
+    .form-group {
+        margin-bottom: 25px;
+    }
+
+    label {
+        font-weight: 600;
+        margin-bottom: 10px;
+        display: block;
+        color: var(--deep-cocoa);
+    }
+
+    input[type="text"], textarea {
+        width: 100%;
+        padding: 15px;
+        border: 2px solid var(--soft-tan);
+        border-radius: 12px;
+        font-family: 'Poppins', sans-serif;
+        transition: 0.3s;
+    }
+
+        input[type="text"]:focus, textarea:focus {
+            border-color: var(--accent-gold);
+            outline: none;
+            background: #fffdfa;
+        }
+
+    textarea {
+        min-height: 120px;
+    }
+
+    /* Custom File Upload Styling */
+    .custom-file-upload {
+        border: 2px dashed var(--accent-gold);
+        padding: 30px;
+        border-radius: 15px;
+        text-align: center;
+        cursor: pointer;
+        background: var(--warm-cream);
+        transition: 0.3s;
+    }
+
+        .custom-file-upload:hover {
+            background: #f5f0e6;
+        }
+
+    #imagePreview {
+        max-width: 200px;
+        border-radius: 10px;
+        margin-top: 15px;
+        display: none;
+    }
+
+    .btn-submit {
+        background: linear-gradient(135deg, var(--accent-gold) 0%, #c5a072 100%);
+        color: var(--deep-cocoa) !important;
+        padding: 18px;
+        font-family: 'Special Elite';
+        border: none;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 1.2rem;
+        width: 100%;
+        cursor: pointer;
+        box-shadow: 0 10px 20px rgba(222, 184, 135, 0.4);
+        transition: 0.3s;
+    }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(222, 184, 135, 0.5);
+        }
+
+    .btn-back {
+        color: var(--muted);
+        text-decoration: none;
+        display: inline-block;
+        margin-top: 25px;
+        font-weight: 500;
+        transition: 0.3s;
+    }
+
+        .btn-back:hover {
+            color: var(--accent-gold);
+        }
+</style>
+
+<div class="add-hero">
+    <div>
+        <h1>Add Your <span>Recipe</span></h1>
+        <p>Masterpiece in the making...</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="form-container">
+        <form asp-action="Add" asp-controller="Recipe" method="post" enctype="multipart/form-data">
+            @Html.AntiForgeryToken()
+
+            <div class="form-group">
+                <label asp-for="Title">Ice Cream Title</label>
+                <input asp-for="Title" placeholder="e.g. Midnight Velvet Chocolate" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Description">The Story (Description)</label>
+                <textarea asp-for="Description" placeholder="Tell us what makes this flavor special..."></textarea>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="PrepTime">Preparation Time</label>
+                        <input asp-for="PrepTime" placeholder="e.g. 45 Mins" />
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label>Recipe Type</label>
+                        <div class="mt-2">
+                            <input asp-for="IsFree" type="checkbox" id="isFree" />
+                            <label for="isFree" style="display:inline; font-weight: 400;"> Make this a Free Recipe</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Ingredients">Secret Ingredients (Comma separated)</label>
+                <textarea asp-for="Ingredients" placeholder="Milk, Heavy Cream, Sugar, Magic..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Instructions">Step-by-Step Method</label>
+                <textarea asp-for="Instructions" placeholder="1. Mix ingredients. 2. Freeze. 3. Enjoy."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Flavor Visual (Upload Photo)</label>
+                <div class="custom-file-upload" onclick="document.getElementById('imageInput').click()">
+                    <i class="fas fa-cloud-upload-alt fa-3x" style="color: var(--accent-gold);"></i>
+                    <p class="mt-2">Click to browse or drag your photo here</p>
+                    <input type="file" name="image" id="imageInput" style="display:none" accept="image/*" onchange="previewImage(this)" />
+                    <img id="imagePreview" src="#" alt="Preview" />
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit">Launch Flavor <i class="fas fa-paper-plane ms-2"></i></button>
+        </form>
+
+        <div class="text-center">
+            <a href="@Url.Action("FreeRecipes", "Recipe")" class="btn-back"><i class="fas fa-chevron-left me-2"></i> Back to Parlour</a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function previewImage(input) {
+            var preview = document.getElementById('imagePreview');
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'inline-block';
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.12/jquery.validate.unobtrusive.min.js"></script>
+}

@@ -1,0 +1,424 @@
+﻿@model IceCreamParlour.Models.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+    :root {
+        --paper: #fbf7f2;
+        --cream: #f4ece3;
+        --ink: #2f1c18;
+        --muted: #7a5c5a;
+        --accent: #c97c5d;
+        --soft-cream: #fdf1e6;
+        --cocoa: #4a2c2a;
+        --light-accent: #f3b6a4;
+    }
+
+    body {
+        background: radial-gradient(circle at top, var(--soft-cream), #ffffff 65%);
+        font-family: 'Poppins', sans-serif;
+        color: var(--cocoa);
+        min-height: 100vh;
+        margin: 0;
+    }
+
+    /* PAGE GRID (Login jaisa, balanced) */
+    .register-page {
+        display: grid;
+        grid-template-columns: 1.1fr .9fr;
+        min-height: 100vh;
+    }
+
+    /* LEFT — STORY (Elegant, subtle) */
+    .register-story {
+        padding: 90px 80px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background: repeating-linear-gradient(0deg, var(--paper), var(--paper) 28px, #f9f4ee 29px);
+        position: relative;
+    }
+
+        .register-story h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            line-height: 1.2;
+            margin-bottom: 25px;
+            color: var(--ink);
+        }
+
+            .register-story h1 span {
+                color: var(--accent);
+                font-weight: 600;
+            }
+
+        .register-story p {
+            max-width: 520px;
+            font-size: 1.05rem;
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+    .register-sign {
+        margin-top: 40px;
+        font-family: 'Playfair Display', serif;
+        font-size: 1.2rem;
+        opacity: .85;
+        color: var(--accent);
+    }
+
+    /* RIGHT — FORM (Glass card, clean) */
+    .register-form-area {
+        background: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 60px;
+        box-shadow: -40px 0 90px rgba(0, 0, 0, 0.15);
+    }
+
+    .register-form {
+        width: 100%;
+        max-width: 480px;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        border: 1px solid rgba(201, 124, 93, 0.1);
+    }
+
+        .register-form h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 6px;
+            text-align: center;
+            color: var(--ink);
+        }
+
+        .register-form small {
+            color: var(--muted);
+            display: block;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+    /* STEP INDICATOR (Subtle animation) */
+    .step-indicator {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 20px;
+    }
+
+    .step {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--muted);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        margin: 0 10px;
+        transition: all 0.3s ease;
+    }
+
+        .step.active {
+            background: var(--accent);
+            transform: scale(1.1);
+            box-shadow: 0 0 15px rgba(201, 124, 93, 0.5);
+        }
+
+    .form-label {
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.4px;
+        color: var(--muted);
+        text-transform: uppercase;
+    }
+
+    .form-control,
+    .form-select {
+        border: none;
+        border-bottom: 2px solid #e5d8cd;
+        border-radius: 0;
+        padding: 12px 4px;
+        font-size: 0.95rem;
+        background: transparent;
+        transition: border-color 0.3s ease;
+    }
+
+        .form-control:focus,
+        .form-select:focus {
+            box-shadow: none;
+            border-color: var(--accent);
+        }
+
+    /* PAYMENT FIELDS (Fade-in) */
+    .payment-fields {
+        display: none;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+    }
+
+        .payment-fields.show {
+            display: block;
+            opacity: 1;
+        }
+
+    /* BUTTON CONTAINER (Spacing added) */
+    .button-container {
+        margin-top: 30px; /* Proper spacing between dropdown and buttons */
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .btn-back {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%; /* Perfect circle */
+        background: var(--muted);
+        border: none;
+        color: #fff;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.3s ease;
+    }
+
+        .btn-back:hover {
+            background: var(--cocoa);
+        }
+
+    .btn-ice {
+        flex: 1;
+        margin-left: 20px;
+        padding: 14px;
+        border: none;
+        background: linear-gradient(135deg, var(--ink), var(--accent));
+        color: #fff;
+        font-weight: 600;
+        letter-spacing: 0.8px;
+        transition: all 0.3s ease;
+        border-radius: 50px; /* Pill-shaped */
+    }
+
+        .btn-ice:hover {
+            background: linear-gradient(135deg, var(--accent), var(--light-accent));
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+    .register-footer {
+        margin-top: 30px;
+        font-size: 0.85rem;
+        color: var(--muted);
+        text-align: center; /* Centered */
+    }
+
+        .register-footer a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+            .register-footer a:hover {
+                text-decoration: underline;
+            }
+
+    /* RESPONSIVE */
+    @@media (max-width: 992px) {
+        .register-page
+
+    {
+        grid-template-columns: 1fr;
+    }
+
+    .register-story {
+        padding: 70px 40px;
+    }
+
+    .register-form-area {
+        box-shadow: none;
+    }
+
+    .register-form {
+        padding: 30px;
+    }
+
+    .button-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .btn-back {
+        width: 100%;
+        height: auto;
+        border-radius: 50px;
+    }
+
+    .btn-ice {
+        margin-left: 0;
+    }
+
+    }
+</style>
+
+<div class="register-page">
+    <!-- LEFT -->
+    <div class="register-story">
+        <h1>
+            Ice-Cream <br />
+            <span>Recipe Book</span>
+        </h1>
+
+        <p>
+            This is not just a collection of recipes.
+            It is a carefully curated book of flavors,
+            techniques, and stories — crafted for those
+            who believe ice-cream is an art.
+        </p>
+
+        <div class="register-sign">
+            — Crafted with cream & passion 🍨
+        </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="register-form-area">
+        <div class="register-form">
+            <h3>Join the Cream Club</h3>
+            <small>Create your account & unlock premium ice-cream recipes</small>
+
+            <!-- STEP INDICATOR -->
+            <div class="step-indicator">
+                <div class="step active" id="step1">1</div>
+                <div class="step" id="step2">2</div>
+            </div>
+
+            <form id="registerForm" asp-action="Register" method="post">
+                <!-- STEP 1: BASIC INFO -->
+                <div id="step1-content">
+                    <div class="mb-3">
+                        <label asp-for="User.FullName" class="form-label">FULL NAME</label>
+                        <input asp-for="User.FullName" class="form-control" placeholder="Your name" />
+                        <span asp-validation-for="User.FullName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="User.Email" class="form-label">EMAIL</label>
+                        <input asp-for="User.Email" class="form-control" placeholder="you@email.com" />
+                        <span asp-validation-for="User.Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="User.Password" class="form-label">PASSWORD</label>
+                        <input asp-for="User.Password" type="password" class="form-control" placeholder="••••••••" />
+                        <span asp-validation-for="User.Password" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="button" class="btn btn-secondary" onclick="nextStep()">Next: Choose Plan</button>
+                    </div>
+                </div>
+
+                <!-- STEP 2: PAYMENT -->
+                <div id="step2-content" style="display: none;">
+                    <div class="mb-4">
+                        <label asp-for="Payment.PaymentAmount" class="form-label">CHOOSE YOUR PLAN</label>
+                        <select asp-for="Payment.PaymentAmount" class="form-select" id="paymentPlan" onchange="showPaymentFields()">
+                            <option value="">-- Select Plan --</option>
+                            <option value="15">🍓 $15 — Monthly Access</option>
+                            <option value="150">🍨 $150 — Lifetime Access</option>
+                        </select>
+                        <span asp-validation-for="Payment.PaymentAmount" class="text-danger small"></span>
+                    </div>
+
+                    <!-- PAYMENT FIELDS (Shown after plan selection) -->
+                    <div class="payment-fields" id="paymentFields">
+                        <div class="mb-3">
+                            <label asp-for="Payment.CardNumber" class="form-label">CARD NUMBER</label>
+                            <input asp-for="Payment.CardNumber" type="text" class="form-control" placeholder="1234 5678 9012 3456" />
+                            <span asp-validation-for="Payment.CardNumber" class="text-danger small"></span>
+                        </div>
+                        <div class="row">
+                            <div class="col-6 mb-3">
+                                <label asp-for="Payment.ExpiryDate" class="form-label">EXPIRY DATE</label>
+                                <input asp-for="Payment.ExpiryDate" type="text" class="form-control" placeholder="MM/YY" />
+                                <span asp-validation-for="Payment.ExpiryDate" class="text-danger small"></span>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <label asp-for="Payment.CVV" class="form-label">CVV</label>
+                                <input asp-for="Payment.CVV" type="text" class="form-control" placeholder="123" />
+                                <span asp-validation-for="Payment.CVV" class="text-danger small"></span>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label asp-for="Payment.CardholderName" class="form-label">CARDHOLDER NAME</label>
+                            <input asp-for="Payment.CardholderName" type="text" class="form-control" placeholder="Enter Name" />
+                            <span asp-validation-for="Payment.CardholderName" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <input type="hidden" asp-for="User.Role" value="User" />
+
+                    <!-- BUTTON CONTAINER (Aligned with Flexbox) -->
+                    <div class="button-container">
+                        <button type="button" class="btn-back" onclick="prevStep()">←</button> <!-- Perfect circle with arrow -->
+                        <button type="submit" class="btn-ice">Register & Unlock 🍦</button>
+                    </div>
+                </div>
+            </form>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger mt-3 text-center">
+                    @ViewBag.Error
+                </div>
+            }
+
+            <div class="register-footer">
+                Already part of the club?
+                <a asp-controller="Account" asp-action="Login">Login</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function nextStep() {
+            document.getElementById('step1-content').style.display = 'none';
+            document.getElementById('step2-content').style.display = 'block';
+            document.getElementById('step1').classList.remove('active');
+            document.getElementById('step2').classList.add('active');
+        }
+
+        function prevStep() {
+            document.getElementById('step2-content').style.display = 'none';
+            document.getElementById('step1-content').style.display = 'block';
+            document.getElementById('step2').classList.remove('active');
+            document.getElementById('step1').classList.add('active');
+        }
+
+        function showPaymentFields() {
+            const plan = document.getElementById('paymentPlan').value;
+            const fields = document.getElementById('paymentFields');
+            if (plan) {
+                fields.classList.add('show');
+            } else {
+                fields.classList.remove('show');
+            }
+        }
+    </script>
+}

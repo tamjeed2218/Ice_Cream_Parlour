@@ -1,0 +1,318 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Ice Cream Recipe Book</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Poppins:wght@400;500;600&family=Special+Elite&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --cream: #fffaf4;
+            --caramel: #deb887;
+            --choco: #2d1b15;
+            --rich-choco: #3e2723;
+            --logout-red: #d9534f;
+            --admin-green: #2d7d46;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--cream);
+            color: var(--choco);
+            margin: 0;
+        }
+
+        /* ===== TOP ANNOUNCEMENT BAR ===== */
+        .topbar {
+            background: var(--choco);
+            padding: 8px 0;
+            border-bottom: 2px solid var(--caramel);
+            overflow: hidden;
+        }
+
+        .scrolling-container {
+            width: 75%;
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+        }
+
+        .scrolling-text {
+            display: inline-block;
+            padding-left: 100%;
+            animation: moveText 25s linear infinite;
+        }
+
+            .scrolling-text a {
+                color: var(--caramel);
+                font-family: 'Special Elite', cursive;
+                font-size: 0.95rem;
+                text-decoration: none;
+                letter-spacing: 1px;
+            }
+
+        @@keyframes moveText {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-100%);
+            }
+        }
+
+        .social-icons a {
+            color: #fff;
+            margin-left: 15px;
+            font-size: 1.1rem;
+            transition: 0.3s ease;
+        }
+
+            .social-icons a:hover {
+                color: var(--caramel);
+            }
+
+        /* ===== STYLISH NAVBAR ===== */
+        .main-nav {
+            background: #ffffff;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .navbar-brand {
+            font-family: 'Special Elite', cursive;
+            font-size: 1.6rem;
+            color: var(--choco) !important;
+        }
+
+            .navbar-brand span {
+                color: var(--caramel);
+            }
+
+        .main-nav .nav-link {
+            color: var(--choco) !important;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin: 0 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: 0.3s;
+        }
+
+            .main-nav .nav-link:hover {
+                color: var(--caramel) !important;
+                transform: translateY(-2px);
+            }
+
+        /* Nav specific styles */
+        .nav-famous {
+            color: var(--caramel) !important;
+            font-weight: 700 !important;
+        }
+
+        .nav-admin {
+            color: var(--admin-green) !important;
+            font-weight: 700 !important;
+        }
+
+        .nav-logout-btn {
+            color: var(--logout-red) !important;
+            background: rgba(217, 83, 79, 0.1);
+            border-radius: 20px;
+            padding: 5px 15px !important;
+            margin-left: 10px !important;
+        }
+
+            .nav-logout-btn:hover {
+                background: var(--logout-red);
+                color: white !important;
+            }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--choco);
+            color: #fdf1e6;
+            margin-top: 80px;
+            padding: 60px 0 20px;
+            border-top: 5px solid var(--caramel);
+        }
+
+        .footer-title {
+            font-family: 'Special Elite';
+            color: var(--caramel);
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            color: #e0d0c0;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: 0.3s;
+        }
+
+            .footer-links a:hover {
+                color: var(--caramel);
+                padding-left: 8px;
+            }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.85rem;
+            margin-top: 40px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+
+<body>
+    @{
+        // Session based authentication logic
+        var userId = Context.Session.GetInt32("UserId");
+        var role = Context.Session.GetString("Role");
+    }
+
+    <header>
+        <div class="topbar d-none d-md-block">
+            <div class="container d-flex justify-content-between align-items-center">
+                <div class="scrolling-container">
+                    <div class="scrolling-text">
+                        @if (userId != null)
+                        {
+                            <a href="@Url.Action("FamousRecipies", "Recipe")">
+                                <span class="vip-badge">VIP STATUS: ACTIVE</span>
+                                ✨ WELCOME BACK, CONNOISSEUR! YOUR SECRET VAULT IS OPEN... 🗝️
+                                &nbsp;&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;
+                                🍦 MR. A'S LEGENDARY FLAVORS ARE WAITING FOR YOUR SCOOP... 🍨
+                                &nbsp;&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;
+                                🔥 NEW SECRET RECIPE DROPPED IN THE FAMOUS SECTION! ✨
+                            </a>
+                        }
+                        else
+                        {
+                            <a href="@Url.Action("Register", "Account")">
+                                🚨 ACCESS DENIED: SECRET RECIPES ARE FOR VIP MEMBERS ONLY! 🚨
+                                &nbsp;&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;
+                                💎 JOIN THE INNER CIRCLE & UNLOCK THE ART OF PERFECT ICE CREAM... 🍦
+                                &nbsp;&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;
+                                🍓 DON'T JUST EAT IT, MASTER IT. BECOME A VIP TODAY! 🍓
+                            </a>
+                        }
+                    </div>
+                </div>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <nav class="navbar navbar-expand-lg main-nav sticky-top">
+            <div class="container">
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                    <i class="fas fa-ice-cream me-2"></i>MR. A'S <span>VIP</span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav ms-auto align-items-center">
+                        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Recipe" asp-action="FreeRecipes">FreeRecipes</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Book" asp-action="Index">RecipeBooks</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="AboutUs">About</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="ContactUs">Contact</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Recipe" asp-action="Add">AddRecipe</a></li>
+
+                        @if (userId != null)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link nav-famous" asp-controller="Recipe" asp-action="FamousRecipies">
+                               PrimiumsRecipe
+                                </a>
+                            </li>
+
+                            if (role == "Admin")
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link nav-admin" asp-controller="Admin" asp-action="Dashboard">
+                                        <i class="fas fa-user-shield me-1"></i> Admin
+                                    </a>
+                                </li>
+                            }
+
+                            <li class="nav-item">
+                                <a class="nav-link nav-logout-btn" asp-controller="Account" asp-action="Logout">
+                                    Logout
+                                </a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Login">Login</a></li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main" class="pb-3">
+        @RenderBody()
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-5 mb-4">
+                    <div class="footer-title">MR. A'S PARLOUR</div>
+                    <p>"Our recipes aren't just about taste—they are an experience. Join our community of artisans and unlock the secrets behind the world’s most legendary flavors."</p>
+                    <div class="mt-3">
+                        <i class="fas fa-snowflake me-2" style="color:var(--caramel)"></i>
+                        <i class="fas fa-heart me-2" style="color:var(--caramel)"></i>
+                        <i class="fas fa-ice-cream" style="color:var(--caramel)"></i>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-6 footer-links mb-4">
+                    <div class="footer-title">Explore</div>
+                    <a class="nav-link" asp-controller="Home" asp-action="Index">Home</a>
+                    <a class="nav-link" asp-controller="Recipe" asp-action="Add">Add Recipe</a>
+                    <a asp-controller="Recipe" asp-action="FreeRecipes">Free Recipes</a>
+                    <a asp-controller="Book" asp-action="Index">Order Books</a>
+                    <a asp-controller="Home" asp-action="AboutUs"> AboutUs</a>
+                </div>
+
+                <div class="col-md-4 col-6 footer-links mb-4">
+                    <div class="footer-title">Support</div>
+                    <a asp-controller="Home" asp-action="ContactUs">Contact Us</a>
+                    <a asp-controller="Home" asp-action="AboutUs"> AboutUs</a>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                © 2026 MR. A'S VIP RECIPIES 🍨 Crafted for Connoisseurs.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>
